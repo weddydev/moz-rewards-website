@@ -34,3 +34,18 @@ Everything Claude Code needs to build the site, check it against your video, and
 Logo (SVG) · launch film, original file, with a line on what it says · plan prices for five regions · sales email and WhatsApp number(s) · free Cloudinary account · a few photos, list in `docs/09-ASSETS.md` · legal texts · social links. Phases 0 to 2 can start without them.
 
 Keep `reference/` out of any public repository: it shows another company's website.
+
+## Run the site on your computer
+```bash
+npm install
+docker run -d --name moz-website-cms-db -p 127.0.0.1:5433:5432 -e POSTGRES_USER=website -e POSTGRES_PASSWORD=choose-one -e POSTGRES_DB=website postgres:17-alpine
+cp .env.example .env.local      # then fill in DATABASE_URL, PAYLOAD_SECRET, CMS_HOST=cms.localhost and CMS_URL=http://cms.localhost:3000
+npx payload migrate && npm run cms:seed
+npm run build && npm start
+```
+The site is at http://localhost:3000 and the CMS at http://cms.localhost:3000/admin. The first person to open the CMS makes the admin account. The seed adds three articles as drafts: read them, change them and press Publish. Without a database the site still runs, with an empty blog and "Ask us for a price".
+
+After changing a collection: `npm run cms:map`, then `npm run cms:migration`. The server applies new migrations when it starts.
+
+## Put it on the server
+`Dockerfile` builds one image, `deploy/compose.yaml` runs it with its own database, `deploy/backup.sh` makes the nightly encrypted copies. A tag such as `v1.0.0` builds the image on GitHub.
