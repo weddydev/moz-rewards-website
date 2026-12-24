@@ -16,7 +16,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__top">
         <div>
-          <p className="site-footer__line">Good places deserve<br />to be remembered</p>
+          <p className="site-footer__line">Every regular was<br />once a first visit</p>
           <p className="site-footer__sub">Loyalty for local shops, built around gold.</p>
           <div className="site-footer__pills">
             <Button href={bookDemo.href} small>{bookDemo.name}</Button>

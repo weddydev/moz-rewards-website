@@ -9,7 +9,7 @@ export function story(root: HTMLElement) {
   const layer = (n: string) => screens.querySelector<HTMLElement>(`[data-story="${n}"]`)!;
   const q = gsap.utils.selector(screens);
   const [logo, shop, ask, gold, reward, splash] = ['logo', 'shop', 'ask', 'gold', 'reward', 'splash'].map(layer);
-  const dip = root.querySelector('[data-dip]')!, base = root.querySelector('.tap__base')!, rings = root.querySelectorAll('[data-ring]');
+  const dip = root.querySelector('[data-dip]')!, base = root.querySelector('.tap__base')!, glow = root.querySelector('[data-glow]')!, rings = root.querySelectorAll('[data-ring]');
   const bracket = root.querySelector<SVGPathElement>('[data-journey-phone] [data-draw]')!;
   const [half, most] = gsap.utils.toArray<HTMLElement>('.ingot img', gold);
   const unit = () => screens.clientWidth / 238; // one design pixel inside the phone
@@ -19,14 +19,15 @@ export function story(root: HTMLElement) {
 
   // 0.0 splash: the mark slides over, letters arrive one by one
   tl.set([shop, ask, gold, reward], { autoAlpha: 0 }, 0).set(logo, { autoAlpha: 1 }, 0)
-    .fromTo(q('[data-story="logo"] .logo__glyph'), { x: () => 58 * unit(), opacity: 0 }, { x: 0, opacity: 1, duration: DUR.accordion }, 0.25)
-    .fromTo(q('[data-letter]'), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.05 }, 0.3);
+    .fromTo(q('[data-story="logo"] .logo__glyph'), { x: () => 58 * unit(), opacity: 0 }, { x: 0, opacity: 1, duration: DUR.accordion }, 0.32)
+    .fromTo(q('[data-letter]'), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.05 }, 0.36);
   // 1.2 tap: the phone dips to the tap point, the base gives a little, rings spread
-  tl.to(dip, { y: () => 14 * unit(), duration: 0.4 }, 1.2).to(base, { y: () => 4 * unit(), filter: 'drop-shadow(0 34px 34px rgba(122,78,6,.34)) brightness(1.07)', duration: 0.4 }, 1.3)
+  tl.to(dip, { y: () => 14 * unit(), duration: 0.4 }, 1.2).to(base, { y: () => 4 * unit(), duration: 0.4 }, 1.3).to(glow, { opacity: 1, duration: 0.4 }, 1.3)
     .fromTo(rings, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, stagger: 0.15 }, 1.4)
-    .to(dip, { y: 0, duration: 0.5 }, 1.7).to(base, { y: 0, filter: 'drop-shadow(0 34px 34px rgba(122,78,6,.34)) brightness(1)', duration: 0.5 }, 1.7);
+    .to(dip, { y: 0, duration: 0.5 }, 1.7).to(base, { y: 0, duration: 0.5 }, 1.7).to(glow, { opacity: 0, duration: 0.5 }, 1.7);
   // 2.2 the shop's page
-  melt(logo, shop, 2.0);
+  tl.set(q('[data-photo]'), { xPercent: (i) => (i ? 120 : -120) }, 1.9).set(q('[data-story="shop"] [data-w]'), { opacity: 0 }, 1.9);
+  melt(logo, shop, 1.9);
   tl.fromTo(q('[data-photo]'), { xPercent: (i) => (i ? 120 : -120), rotate: (i) => (i ? 12 : -14) }, { xPercent: 0, rotate: (i) => (i ? 3 : -4), duration: DUR.split, stagger: 0.12 }, 2.2)
     .fromTo(q('[data-story="shop"] [data-w]'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: DUR.word, stagger: STAGGER.word }, 2.6);
   // 4.4 asking for points: the button presses itself, waits, then ticks
@@ -42,7 +43,8 @@ export function story(root: HTMLElement) {
     .to(most, { opacity: 1 }, 6.1).to(half, { opacity: 0 }, 6.2)
     .fromTo(q('[data-level]'), { y: () => 24 * unit(), opacity: 0 }, { y: 0, opacity: 1, duration: DUR.fade }, 6.1).to(q('[data-level]'), { opacity: 0, duration: 0.3 }, 6.55);
   // 8.2 reward unlocked
-  melt(gold, reward, 8.2);
+  tl.set(q('[data-drop]'), { scale: 0 }, 8.1).set(q('[data-card-lift]'), { y: () => 40 * unit(), rotate: -6 }, 8.1);
+  melt(gold, reward, 8.1);
   tl.fromTo(q('[data-card-lift]'), { y: () => 40 * unit(), rotate: -6 }, { y: 0, rotate: -3, duration: 0.8 }, 8.3)
     .fromTo(q('[data-drop]'), { scale: 0, x: 0, y: 0 }, { scale: 1, x: (i) => [-74, 80, -58, 66][i] * unit(), y: (i) => [-52, -66, 56, 40][i] * unit(), rotate: (i) => [-30, 24, 16, -20][i], duration: 0.9, stagger: 0.05 }, 8.35);
   // 10.4 back to the splash

@@ -34,6 +34,7 @@ export function Journey() {
           </div>
           <i className="tap__ring" data-ring /><i className="tap__ring" data-ring /><i className="tap__ring" data-ring />
           <Shape name="tap-base" sizes="470px" className="tap__base" />
+          <i className="tap__glow" data-glow />
           <div className="tap__land" data-land />
           <div className="tap__still"><Bracket className="tap__bracket" /><Phone label="Moz Rewards app showing 80 gold added"><VaultScreen title="+80 gold" line="720 of 1,000 gold" sub="1 more visit to your reward" action="Request points" /></Phone></div>
         </div>

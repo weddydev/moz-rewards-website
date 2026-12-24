@@ -1,11 +1,17 @@
+import { arrive } from './arrive';
 import { bloom } from './bloom';
 import { buttonLight } from './button-light';
 import { getTier } from './config';
 import { ctaReveal } from './cta-reveal';
 import { drawBrackets } from './draw';
+import { drift } from './drift';
+import { filmExpand } from './film-expand';
 import { phoneJourney } from './journey';
+import { live } from './live';
 import { parallax } from './parallax';
+import { pills } from './pills';
 import { revealCards, revealLines, revealWords } from './reveal';
+import { scrubStatement } from './scrub-text';
 import { ScrollTrigger, gsap, startMotion } from './setup';
 import { steps } from './steps';
 import { story } from './story';
@@ -27,17 +33,21 @@ export function mountPage() {
     scene('.journey', (el) => { phoneJourney(el); return story(el); });
     scene('[data-turn]', bloom);
     scene('.hero', bloom);
+    scene('.film', filmExpand);
+    scene('.statement', scrubStatement);
     scene('.steps', steps);
+    scene('[data-live-scene]', live);
     scene('.closing', (el) => { ctaReveal(el); });
-    if (full) { scene('[data-tilt]', tiltField); stops.push(buttonLight()); }
+    if (full) { scene('[data-tilt]', tiltField); scene('[data-drift-area]', drift); stops.push(pills(all('[data-pill]'))); stops.push(buttonLight()); }
     parallax(all('[data-speed]'));
-    drawBrackets(all('[data-draw]').filter((el) => !el.closest('[data-journey-phone]')) as unknown as SVGPathElement[]);
+    drawBrackets(all('[data-draw]').filter((el) => !el.closest('[data-journey-phone], .faq__row')) as unknown as SVGPathElement[]);
     scene('[data-wordmark]', wordmark);
 
     // Nothing already on screen is ever hidden, so only elements further down get an entrance
     const below = (el: HTMLElement) => el.getBoundingClientRect().top > innerHeight;
     all('[data-reveal="words"]').filter(below).forEach((el) => { revealWords(el); });
     all('[data-reveal="lines"]').filter(below).forEach((el) => { revealLines(el); });
+    all('[data-arrive]').filter(below).forEach(arrive);
     all('[data-reveal="cards"]').filter(below).forEach((el) => { revealCards([...el.children] as HTMLElement[]); });
   });
   ScrollTrigger.refresh();

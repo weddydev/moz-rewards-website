@@ -20,7 +20,7 @@ export function steps(root: HTMLElement) {
   });
   const words = (i: number) => panels[i].querySelectorAll('h3 [data-w]');
   const text = (i: number) => panels[i].querySelectorAll('p [data-w]');
-  panels.forEach((_, i) => i && gsap.set([...words(i), ...text(i)], { opacity: 0 })); // only step 1 is visible at the start
+  panels.forEach((_, i) => gsap.set([...words(i), ...text(i)], { opacity: 0 }));
 
   function go(i: number) {
     if (i === current) return;
@@ -47,7 +47,7 @@ export function steps(root: HTMLElement) {
   }
   const stop = () => { auto = false; };
   (['wheel', 'touchstart', 'keydown'] as const).forEach((e) => root.addEventListener(e, stop, { passive: true, once: true }));
-  ready = true;
-  go(at(st.progress));
-  return () => { st.kill(); timer?.kill(); };
+  // The first step's words arrive while the stage is still sliding up
+  const enter = ScrollTrigger.create({ trigger: root, start: 'top 60%', once: true, onEnter: () => { ready = true; go(at(st.progress)); } });
+  return () => { st.kill(); enter.kill(); timer?.kill(); };
 }

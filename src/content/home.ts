@@ -26,3 +26,60 @@ export const steps = {
 } as const;
 
 export const closing = { title: 'Give your regulars\na reason to return', text: 'See it working at a counter like yours.' };
+
+export const film = {
+  title: 'See it before you try it', text: 'One visit, one tap, one ingot filling with gold.',
+  card: 'The launch film',
+  /** Set when the owner's film arrives. Until then the poster shows and there is no play button. */
+  src: null as string | null, length: 'Coming soon',
+};
+
+export const split = {
+  title: 'Good for the shop.\nLovely for the customer.',
+  text: 'Your staff stay in charge of every point. Your customers get something worth coming back for.',
+  shop: { tag: 'For your shop', title: 'Every point approved', text: 'Requests, offers, staff and feedback in one calm place.', pill: 'See the dashboard', href: '/features/shop-dashboard' },
+  customer: { tag: 'For your customers', title: 'Gold they can see growing', text: 'A vault that fills a little more with every visit.', pill: 'Get the app', href: '/get-the-app' },
+  tiles: [['Requests', '2 waiting'], ['Happy hour', '2× until 5'], ['Staff', '4 on today'], ['Feedback', '3 new'], ['Regulars', '148'], ['Offers', '3 live'], ['Daily Drop', 'At noon'], ['Limits', 'On']],
+} as const;
+
+export const statement = [['First visits', 'are easy.'], ['Second ones', 'are earned,'], ['in three', 'small steps.']] as const;
+
+export const industries = {
+  title: 'Made for the places\npeople come back to', text: 'The counter changes from trade to trade. The idea stays the same: a visit should count.',
+  cards: [
+    { href: '/for/cafes', name: 'Cafés', shape: 'ind-cafe', line: 'Gold on every morning cup', more: 'Tap while the milk steams. The queue keeps moving.' },
+    { href: '/for/restaurants', name: 'Restaurants', shape: 'ind-restaurant', line: 'A reason to book midweek', more: 'Scan the table tent and collect with the bill.' },
+    { href: '/for/retail', name: 'Retail', shape: 'ind-retail', line: 'Reward regulars, not only sales', more: 'Daily Drops bring people in without a discount day.' },
+    { href: '/for/beauty', name: 'Beauty', shape: 'ind-beauty', line: 'Each appointment counts', more: 'Gold builds towards the next treatment.' },
+    { href: '/for/hotels', name: 'Hotels', shape: 'ind-hotel', line: 'One vault for every counter', more: 'Front desk, bar and spa, all in one stay.' },
+  ],
+  last: { href: '/how-it-works', name: 'See how it works' },
+} as const;
+
+export const regionCards = {
+  title: 'At home on your high street,\nwherever that is', text: 'Prices in your own currency, in the five regions where Moz Rewards is available today.',
+  /** Greetings must be checked by a native speaker before launch */
+  cards: [
+    { code: 'gb', shape: 'archway', hello: 'Hello' }, { code: 'pk', shape: 'ribbon', hello: 'السلام علیکم' }, { code: 'sa', shape: 'drop', hello: 'مرحبًا' },
+    { code: 'tr', shape: 'ripple-rings', hello: 'Merhaba' }, { code: 'in', shape: 'disc-spiral', hello: 'नमस्ते' },
+  ],
+} as const;
+
+export const counter = {
+  title: 'Live at the counter', text: 'A request comes in, a member of staff approves it, and the gold arrives. Offers, rewards and birthday treats appear in the same place.',
+  bubbles: ['Happy hour, 2× until 5\u00a0pm', 'Reward ready: free coffee & cake', 'Birthday treat to review'],
+} as const;
+
+export const why = {
+  title: 'Why shops choose it',
+  rows: [
+    { title: 'Every point approved by your staff', text: 'A customer asks, your team says yes. Nothing is added without someone at the counter.', tint: 'honey', screen: 'requests' },
+    { title: 'Offers and happy hours in minutes', text: 'Pick a template, write a line, choose the hours. It is live before the kettle boils.', tint: 'lilac', screen: 'offers' },
+    { title: 'See who comes back', text: 'Regulars, new faces and quiet days, shown simply enough to act on.', tint: 'mint', screen: 'customers' },
+    { title: 'Honest reviews, fair by design', text: 'Every customer sees the same two choices, whatever rating they give.', tint: 'pearl', screen: 'feedback' },
+    { title: 'No app needed to join', text: 'A tap or a scan opens your page in the phone’s own browser.', tint: 'honey', screen: 'kit' },
+  ],
+  line: 'One place for the whole counter, on a tablet or a phone.',
+} as const;
+
+export const calculator = { title: 'What are more\nvisits worth?', label: 'Extra sales a month if this happened', note: 'This is your own estimate, not a promise of results.' };

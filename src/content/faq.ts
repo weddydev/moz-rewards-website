@@ -1,0 +1,29 @@
+export type Question = { q: string; a: string };
+
+/** Home questions. The owner should check every answer before launch. */
+export const homeFaq: { name: string; list: Question[] }[] = [
+  { name: 'General', list: [
+    { q: 'What is Moz Rewards?', a: 'Moz Rewards is a loyalty platform for shops, cafés, restaurants, salons and hotels. Customers tap an NFC tag or scan a QR code, ask for points after they pay, and collect gold. As the gold builds up they unlock rewards chosen by the shop, so there is always a reason to come back.' },
+    { q: 'Where is it available?', a: 'Moz Rewards is available in five regions: the United Kingdom, Pakistan, Saudi Arabia, Türkiye and India. Prices are shown in the local currency for each one. If your shop is somewhere else, tell us where you are through the contact page and we will let you know what is possible.' },
+    { q: 'Do customers need to install an app?', a: 'No, customers can join without installing anything. A tap or a scan opens the shop’s page in the phone’s own browser, and their gold is saved to their phone number. Those who want it closer to hand can install the Android app, or add the web app to an iPhone home screen.' },
+    { q: 'How does the gold work?', a: 'Gold is the loyalty point in Moz Rewards. A customer asks for points after a purchase, a member of staff approves the request, and gold is added to a glass ingot in the customer’s vault. The ingot shows how close the next reward is, with milestones on the way to a full one.' },
+    { q: 'How is it different from a paper stamp card?', a: 'A paper card can be lost, copied or left at home. With Moz Rewards the gold is kept with the customer’s phone number, and every addition is approved by your staff. You can also run offers, see who comes back and hear what people thought, which a paper card cannot do.' },
+    { q: 'How can I see it working?', a: 'Book a demo and we will walk you through it with your own shop in mind. Tell us your name, your shop, your region and how to reach you. We will show you the customer’s side, the counter side and the dashboard, then you decide whether it suits you.' },
+  ] },
+  { name: 'For shops', list: [
+    { q: 'What does it cost?', a: 'Shops pay for Moz Rewards and customers use it free. You can choose a monthly plan or pay once for a lifetime plan. Prices depend on your region and are shown in your own currency on the pricing page, along with everything that each plan includes.' },
+    { q: 'What do I get to start with?', a: 'You get a counter kit: a poster, a table tent and an NFC tag, each linked to your own shop page. Put them where customers pay or sit. Your staff approve requests from a phone or tablet, so there is no special till or extra machine to install at the counter.' },
+    { q: 'Who approves the points?', a: 'Your own staff approve every request. The customer enters what they spent, the request appears on your screen with their name and the amount, and someone at the counter approves or rejects it. Gold is added only after that approval, which keeps the scheme honest for everybody who takes part.' },
+    { q: 'Can I set limits for my team?', a: 'Yes, limits are part of the shop dashboard. You can decide how much can be approved in a day, and which requests need the owner to look first. Owners, managers and staff have different permissions, so each person sees the parts of the dashboard they need for their job.' },
+    { q: 'Can I run a happy hour?', a: 'Yes, a happy hour gives extra gold during the hours you choose. Pick the days and times, set how much more gold customers earn, and add a short banner. You can also create shop offers, Daily Drops and private offers for chosen customers, all from the same offers screen.' },
+    { q: 'How do reviews work?', a: 'After a visit a customer can rate it, then choose to post on Google or send their thoughts privately to you. Both choices are shown to everyone in the same way, whatever rating they give. Gold is never offered in return for a review, so the feedback stays honest and fair.' },
+  ] },
+  { name: 'For customers', list: [
+    { q: 'Is it free for me?', a: 'Yes, Moz Rewards is free for customers. The shop pays for the service, so there is no fee to join, collect gold or claim a reward. You need a phone with a browser and a phone number, because your gold is saved to that number and not to a card.' },
+    { q: 'How do I join a shop?', a: 'Tap your phone on the shop’s tag, or scan its QR code with your camera. The shop’s page opens in your browser. Enter your phone number, type the code we send you, and you are in. After that, ask for points whenever you pay and wait for staff to approve.' },
+    { q: 'Where can I see my gold?', a: 'Your gold is in your vault, which you can open from the app or from your phone’s browser. Each shop has its own ingot, so you can see how full it is and how close your next reward is. The same vault holds every shop you have joined.' },
+    { q: 'How do I add it to my iPhone?', a: 'On an iPhone, Moz Rewards is a web app that you add to your home screen. Open it in Safari, press Share, then choose Add to Home Screen and press Add. The icon then sits beside your other apps. There are pictures for each step on the Get the app page.' },
+    { q: 'What if my points do not arrive?', a: 'Points arrive when a member of staff approves your request, so a busy counter can mean a short wait. If nothing happens, speak to the shop first, because only its team can approve or reject a request. If that does not help, contact us and tell us which shop you visited.' },
+    { q: 'How do I claim a reward?', a: 'When your ingot reaches a reward, open it in your vault and choose to claim it. You will see a short code to show at the counter. A member of staff checks the code and gives you the reward. After that a new ingot begins, ready for your next visit.' },
+  ] },
+];

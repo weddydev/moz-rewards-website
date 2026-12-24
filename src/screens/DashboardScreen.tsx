@@ -4,14 +4,14 @@ import { requests } from './CounterScreen';
 const menu = ['Requests', 'Offers', 'Customers', 'Feedback', 'Staff'] as const;
 
 /** Tablet dashboard: side menu and one view */
-export function DashboardFrame({ on = 'Requests', children, wide }: { on?: (typeof menu)[number]; children: ReactNode; wide?: boolean }) {
+export function DashboardFrame({ on = 'Requests', title, children, wide }: { on?: (typeof menu)[number]; title?: string; children: ReactNode; wide?: boolean }) {
   return (
     <div className="scr-dash">
       <div className={`scr-dash__menu${wide ? ' is-wide' : ''}`}>
         <div className="scr-dash__logo"><i className="logo__glyph" />Moz</div>
         {menu.map((m) => <span key={m} className={m === on ? 'is-on' : ''}>{m}</span>)}
       </div>
-      <div className="scr-dash__view"><div className="scr-dash__title">{on}</div>{children}</div>
+      <div className="scr-dash__view"><div className="scr-dash__title">{title ?? on}</div>{children}</div>
     </div>
   );
 }

@@ -47,6 +47,7 @@ i.tap__ring { position: absolute; left: 50%; translate: -50% 0; border-radius: 5
 i.tap__ring + i.tap__ring { top: calc(737 * var(--u)); width: calc(660 * var(--u)); height: calc(178 * var(--u)); border: 2px solid rgb(233 177 59 / .3); }
 i.tap__ring + i.tap__ring + i.tap__ring { top: calc(713 * var(--u)); width: calc(840 * var(--u)); height: calc(227 * var(--u)); border-color: rgb(233 177 59 / .16); }
 .tap__base { position: absolute; left: calc(485 * var(--u)); top: calc(718 * var(--u)); width: calc(470 * var(--u)); height: auto; max-width: none; z-index: 3; filter: drop-shadow(0 34px 34px rgb(122 78 6 / .34)); }
+.tap__glow { position: absolute; left: calc(500 * var(--u)); top: calc(716 * var(--u)); width: calc(440 * var(--u)); height: calc(170 * var(--u)); z-index: 3; opacity: 0; background: radial-gradient(closest-side, rgb(255 236 170 / .95), transparent); }
 .tap__land, .tap__still { position: absolute; left: calc(594 * var(--u)); top: calc(204 * var(--u)); width: calc(252 * var(--u)); }
 .tap__still { display: none; z-index: 4; }
 .tap__glass { position: absolute; left: calc(792 * var(--u)); top: calc(470 * var(--u)); width: calc(214 * var(--u)); padding: calc(16 * var(--u)) calc(18 * var(--u)); border-radius: calc(26 * var(--u)); transform: perspective(900px) rotateY(-12deg) rotateZ(1.5deg); }
@@ -153,6 +154,7 @@ i.tap__ring + i.tap__ring + i.tap__ring { top: calc(713 * var(--u)); width: calc
   .tap__bag { --x: 312; --y: 520; --w: 140; --h: 150; --rx: 5deg; --ry: -24deg; --rz: 4deg; --zz: 0; --iw: 122; --ix: 8; --iy: -12; }
   .tap__cards :is(.tap__ring, .tap__key, .tap__word-a, .tap__bottle), .tap__glass, i.tap__ring { display: none; }
   .tap__base { left: calc(15 * var(--u)); top: calc(652 * var(--u)); width: calc(360 * var(--u)); filter: drop-shadow(0 24px 24px rgb(122 78 6 / .34)); }
+  .tap__glow { left: calc(35 * var(--u)); top: calc(660 * var(--u)); width: calc(320 * var(--u)); height: calc(130 * var(--u)); }
   .tap__land, .tap__still { left: calc(75 * var(--u)); top: calc(140 * var(--u)); width: calc(240 * var(--u)); }
 
   .steps__glow { background: radial-gradient(90vw 50svh at 50% 75%, rgb(255 255 255 / .62) 0, rgb(255 255 255 / 0) 70%); }
