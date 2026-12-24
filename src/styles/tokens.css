@@ -1,0 +1,32 @@
+/* Tailwind v4: import this after "tailwindcss". Names become utilities: bg-honey, text-ink-2, rounded-panel ... */
+@theme {
+  --color-white: #ffffff;
+  --color-canvas: #fffefb;      /* page background */
+  --color-pearl: #fbf7ee;       /* quiet sections, tracks */
+  --color-champagne: #f7ebcb;   /* footer, warm panels */
+  --color-honey: #fbe3a6;       /* main coloured stage */
+  --color-gold: #e9b13b;        /* THE brand colour: buttons, brackets, progress */
+  --color-gold-hi: #f6cc69;     /* top of gold gradients */
+  --color-gold-deep: #b97f14;   /* chart lines, icons 24px and up. Never small text */
+  --color-amber: #7a4e06;       /* gold-coloured text on light backgrounds */
+  --color-ink: #17130c;         /* text, dark pills, phone frame */
+  --color-ink-2: #5c5344;       /* secondary text */
+  --color-ink-3: #756b5a;       /* captions, smallest allowed grey */
+  --color-lilac: #e9e6fb;       /* pearl sheen 1: stages, chips, brackets */
+  --color-mint: #e0f4ea;        /* pearl sheen 2 */
+  --font-sans: var(--font-urbanist), 'Urbanist Fallback', system-ui, sans-serif;
+  --radius-card: 22px; --radius-panel: 28px; --radius-pill: 999px;
+  --shadow-soft: 0 18px 44px rgb(94 60 4 / .07);
+  --shadow-float: 0 14px 34px rgb(94 60 4 / .12);
+  --shadow-phone: 0 0 0 1.5px #d8cba8, 0 40px 80px rgb(94 60 4 / .22), 0 12px 28px rgb(94 60 4 / .14);
+  --ease-house: cubic-bezier(.25, .1, .25, 1);
+}
+:root {
+  --gutter: clamp(20px, 5vw, 72px);
+  --fs-display: clamp(2.625rem, 1.55rem + 4.6vw, 4.125rem);   /* 42 to 66: hero H1 */
+  --fs-statement: clamp(2.125rem, 1.2rem + 4vw, 4rem);        /* 34 to 64 */
+  --fs-step: clamp(2rem, 1.2rem + 3.4vw, 3.875rem);           /* 32 to 62 */
+  --fs-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);          /* 30 to 52 */
+  --fs-h3: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-body: 1.0625rem; --fs-small: .9375rem;
+}

@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+@import '../styles/components.css';
+@import '../styles/motion.css';
+
+@layer base {
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--fs-body); font-weight: 450; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-weight: 560; line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; }
+  h1 { font-size: var(--fs-display); }
+  h2 { font-size: var(--fs-h2); }
+  h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 4px; }
+}
