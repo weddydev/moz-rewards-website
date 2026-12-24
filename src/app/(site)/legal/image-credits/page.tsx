@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Closing } from '@/components/Closing';
 import { JsonLd } from '@/components/JsonLd';
-import { credits, licence } from '@/content/image-credits';
+import { credits, licence, unsplashThen } from '@/content/image-credits';
 import { childPages, getPage } from '@/content/pages';
 import { pageGraph, pageMetadata } from '@/lib/seo';
 
@@ -21,10 +21,10 @@ export default function ImageCreditsPage() {
           <ul style={{ marginTop: 32 }}>{childPages('/legal').filter((p) => p !== page).map((p) => <li key={p.path}><Link href={p.path}>{p.name}</Link></li>)}</ul></nav>
         <article className="legal__body">
           <h1>{page.h1}</h1>
-          <p style={{ marginTop: 22 }}>The street photos on our home page were given to the public by the people who took them, under <Out href={licence.href}>{licence.name}</Out>. It lets anyone use, change and share a photo, for business as well, and it cannot be withdrawn later. We are grateful all the same, so here is who to thank. We cropped each photo and softened its colours.</p>
+          <p style={{ marginTop: 22 }}>The street photos on our home page and the photos in our first articles were given to the public by the people who took them, under <Out href={licence.href}>{licence.name}</Out>. It lets anyone use, change and share a photo, for business as well, and it cannot be withdrawn later. We are grateful all the same, so here is who to thank. We cropped each photo and softened its colours. The photos that first appeared on Unsplash were all published there while <Out href={unsplashThen}>that site still used the same licence</Out>.</p>
           {credits.map((c) => (
             <section key={c.code} className="credit">
-              <Image src={`/photos/region-${c.code}-2.webp`} alt="" width={960} height={1278} sizes="150px" quality={60} />
+              <span className={c.tint ? `toned is-${c.tint}` : undefined}><Image src={c.tint ? `/photos/${c.code}-1.webp` : `/photos/region-${c.code}-2.webp`} alt="" width={960} height={1278} sizes="150px" quality={60} /></span>
               <div>
                 <h2 id={c.code}>{c.name}</h2>
                 <dl>

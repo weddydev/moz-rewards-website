@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Chattahoochee Coffee Company - Westside, Atlanta, United States}}
+|date=2016-09-06
+|source=http://unsplash.com/photos/u3ajSXhZM_U
+{{Wayback|title=Image|url=https%3A//images.unsplash.com/photo-1473181488821-2d23949a045a|date=20161126023717}}
+{{Wayback|title=Gallery|url=https%3A//unsplash.com/photos/u3ajSXhZM_U|date=20170223232401}}
+|author=Freddy Castro [http://unsplash.com/@readysetfreddy readysetfreddy]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=Unsplash title|value=Coffee, notebooks and pen}}
+  {{information field|name=Unsplash description|value=An overhead shot of a cup of coffee, a pen and two notebooks on a wooden surface}}
+  {{information field|name=EXIF|value=exposure_time:1/4000 · make:Canon · iso:160 · focal_length:24 · aperture:3.5 · model:Canon EOS 6D}}
+  {{information field|name=Place|value=Chattahoochee Coffee Company - Westside, Atlanta, United States}}
+}}
+{{camera location|33.7868474|-84.4138588}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+[[Category:Coffea]]
+[[Category:Images uploaded by Fæ]]
+[[Category:Atlanta]]
+[[Category:Plan views of cups of coffee]]

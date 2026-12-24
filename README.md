@@ -50,7 +50,7 @@ After changing a collection: `npm run cms:map`, then `npm run cms:migration`. Th
 ## Put it on the server
 1. A tag such as `v1.0.0` builds one image on GitHub.
 2. On the server, put `compose.yaml`, `backup.sh` and `warm.mjs` from `deploy/` in `/srv/moz-website`, with two private files: `server.env` (`IMAGE`, `POSTGRES_PASSWORD`, `TUNNEL_TOKEN`, `BACKUP_PASSPHRASE`) and `web.env` (see `.env.example`).
-3. `docker compose --env-file server.env up -d` starts the site and its database. Nothing is public yet.
+3. `docker compose --env-file server.env up -d` starts the site and its database. Nothing is public yet. A brand-new CMS fills itself: five regions, two plans without prices, three subjects and three published articles with photos. Wait two minutes, so the blog has them, before the next step.
 4. `docker compose --env-file server.env exec -T web node --input-type=module - < warm.mjs` prepares every picture. The first time takes a few minutes.
 5. `docker compose --env-file server.env --profile live up -d` starts the tunnel, and the site is live.
 

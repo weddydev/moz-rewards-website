@@ -1,0 +1,30 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Verve Coffee, Los Angeles, United States}}
+|date=2017-05-22
+|source=https://unsplash.com/photos/6VhPY27jdps
+{{Wayback|title=Image|url=https%3A//images.unsplash.com/photo-1495474472287-4d71bcdd2085|date=20170628194608}}
+{{Wayback|title=Gallery|url=https%3A//unsplash.com/photos/6VhPY27jdps|date=20170624064429}}
+|author=Nathan Dumlao [https://unsplash.com/@nate_dumlao nate_dumlao]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=Unsplash title|value=Coffee and Friends}}
+  {{information field|name=Unsplash description|value=Three people cheering with iced coffee and lattes at Verve Coffee}}
+  {{information field|name=<abbr title='Tags in Unsplash'>Categories</abbr>|value=family}}
+  {{information field|name=EXIF|value=exposure_time: 1/4000 · make: Canon · iso: 800 · focal_length: 50 · aperture: 1 · model: Canon EOS 5D Mark IV}}
+  {{information field|name=Place|value=Verve Coffee, Los Angeles, United States}}
+}}
+{{camera location|34.0723932|-118.3650281}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+
+[[Category:Images uploaded by Fæ]]
+[[Category:Human hands holding coffee cups]]
+[[Category:Latte art]]
+[[Category:Human hands holding drinking glasses]]
+[[Category:Plan views of cups of coffee]]
+[[Category:Cups of coffee in California]]
+[[Category:May 2017 in Los Angeles]]

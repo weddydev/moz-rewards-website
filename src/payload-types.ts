@@ -170,7 +170,7 @@ export interface Post {
    */
   publishedAt?: string | null;
   /**
-   * Optional. Without a photo the shape below is used.
+   * Any photo works: its light and colours are matched to the design for you. Without a photo the shape below is used.
    */
   cover?: (number | null) | Media;
   shape?:
@@ -190,6 +190,9 @@ export interface Post {
         | 'tap-base'
       )
     | null;
+  /**
+   * The colour behind the shape, or the tint of the photo.
+   */
   ground?: ('honey' | 'lilac' | 'mint' | 'blush' | 'gold' | 'pearl') | null;
   author?: (number | null) | User;
   /**
@@ -241,6 +244,8 @@ export interface Media {
    * One plain sentence for people who cannot see it.
    */
   alt: string;
+  light?: number | null;
+  colour?: number | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -642,6 +647,8 @@ export interface DemoRequestsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  light?: T;
+  colour?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

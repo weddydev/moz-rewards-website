@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Cologne, Germany}}
+|date=2017-05-30
+|source=https://unsplash.com/photos/AdWonYXsKPo
+{{Wayback|url=https%3A//unsplash.com/photos/AdWonYXsKPo|date=20170623232049}}
+|author=Daniel von Appen [https://unsplash.com/@daniel_von_appen daniel_von_appen]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=Unsplash title|value=Table and chairs in Cologne}}
+  {{information field|name=Unsplash description|value=Empty wooden table and chairs against a dark red wall in Cologne}}
+  {{information field|name=<abbr title='Tags in Unsplash'>Categories</abbr>|value=blue}}
+  {{information field|name=EXIF|value=exposure_time: 1/4000 · make: Panasonic · iso: 100 · focal_length: 85 · aperture: 2 · model: DMC-GX8}}
+  {{information field|name=Place|value=Cologne, Germany}}
+}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+
+[[Category:Images from Unsplash (review needed)]]
+[[Category:Images uploaded by Fæ]]
+[[Category:Folding chairs in Germany]]
+[[Category:Restaurants in Cologne]]

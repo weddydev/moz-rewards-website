@@ -4,13 +4,14 @@ import { Button } from '@/components/Button';
 import { Shape } from '@/components/Shape';
 import { bookDemo } from '@/content/nav';
 import type { Article } from '@/lib/posts';
+import { tone } from '@/lib/tone';
 import type { Media } from '@/payload-types';
 
 type Tree = Article['body'];
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref: ({ linkNode }) => { const v = linkNode.fields.doc?.value; return typeof v === 'object' ? `/blog/${(v as { slug?: string }).slug}` : '/blog'; } }),
-  upload: ({ node }) => { const m = node.value as Media | number; return typeof m === 'object' && m.url ? <Image src={m.url.replace(/^https?:\/\/[^/]+/, '')} alt={m.alt} width={m.width ?? 1200} height={m.height ?? 800} sizes="(max-width: 899px) 92vw, 680px" quality={75} /> : null; },
+  upload: ({ node }) => { const m = node.value as Media | number; return typeof m === 'object' && m.url ? <span className="toned is-soft"><Image src={m.url.replace(/^https?:\/\/[^/]+/, '')} alt={m.alt} width={m.width ?? 1200} height={m.height ?? 800} sizes="(max-width: 899px) 92vw, 680px" quality={75} style={tone(m)} /></span> : null; },
 });
 
 /** The article in two halves, with one invitation between them. It is cut before the heading nearest the middle. */

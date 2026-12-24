@@ -1,7 +1,22 @@
-Photo licence proof for mozrewards.com, made 2026-12-24T08:23:27.509Z
+Photo licence proof for mozrewards.com, made 2026-12-24T08:44:26.063Z
 SHA-256 of every file in this folder:
 
 c6c0b29caec3cee0e55b527cce2dc7e6895a15a755e59463d3bb70ec596b3c1c  cc0-1.0-legal-text.pdf
+a2cc97da74a36bdddefdae1f33824cbc3519cd3103af3ac1c8f14f8a94309dd4  photos/blog-ask/commons-page-source.txt
+4ca3fd9a40fced5d4707be852fafabdf258c6c2106894a46075f989da5d8ae9b  photos/blog-ask/commons-record.json
+2fceb8722c2a26efd5a2a95a66b4eb8d0732d0236dd28e8ef5ccb995b6e767bc  photos/blog-ask/first-page-archived-2017-06-24.html
+793b05f4736d5bbcad33899102be1d85bfe14f517f88d51f8d342068aee0ee97  photos/blog-ask/licence-page.pdf
+1a3e30562de2749695164af6b76a1c48363a50bcc7ce6032e95de228ef2ba0cf  photos/blog-ask/original.jpg
+d0371f0e42e0690806b49fe0713746f3ca88eaa81179d2f224d1cbab0dd40947  photos/blog-paper/commons-page-source.txt
+a2160332c4347737994783a53766bdc791769f927ae3527af2d0198208389e78  photos/blog-paper/commons-record.json
+8e34182da3a88f4a3445a3414f74e8733ae3cc26347ad7503c20e76471967320  photos/blog-paper/first-page-archived-2017-02-23.html
+63dbaad3f785f30f02ba41cb991654fccfea857a63e0b1c13090d6bf5ff311c6  photos/blog-paper/licence-page.pdf
+6f88508612de8c1054c1a9f3fded14f5badea527c9a468edb2c9ddbd008153a4  photos/blog-paper/original.jpg
+9d51abd51363a2d749a9745e4de8c04c9543018e40239fd81303fecc982be1de  photos/blog-quiet/commons-page-source.txt
+4bfd025ce1a40c3f7024b2f947bd9867431751d5c9f69ac6d12ab81ee39b544b  photos/blog-quiet/commons-record.json
+a8db5fb88fe215c583f6c7db37891bc37553c78776b0843aaf5c50013ec936fb  photos/blog-quiet/first-page-archived-2017-06-23.html
+b42ab73cbbb6a5d6047d0401fa408f221dbb493d4cbb0d6debd139cc0b6e5658  photos/blog-quiet/licence-page.pdf
+ec01ef477336534408e367c266169f866132849fc7078d2aaa810e2d69711b1f  photos/blog-quiet/original.jpg
 6d871f15465bc93c7178aeb90a6d299911cd4cf54ebc2c0476d91610891a58fd  photos/gb/commons-page-source.txt
 f1c013d2b4be8712c7659c917d627eee651c224c957286e2bc4abfd940f01671  photos/gb/commons-record.json
 75cbc30dc3377c2f8efa488569ec3d087b1009eeaf64725bb78b15ec00947587  photos/gb/licence-page.pdf
@@ -22,3 +37,5 @@ f1a42e9a3f6504513b02e077198d5926e023d6c411f4918cead34e641e7eda8f  photos/sa/lice
 5d66aac8e57a8739e4b2e7170bc63153609d928a497590d4efb87573ff35c598  photos/tr/commons-record.json
 40958362893a1ab4d9c50897cba8954d0eb367ae35f95ad4b129ac303726bb4a  photos/tr/licence-page.pdf
 0dfb72a81da572cb888122c4f855deec0287de8c06b52acc9982765fcdade433  photos/tr/original.jpg
+971e5d540b3e1d9855433365ebee38ae08689315444ab667423b4f3b05f03d30  unsplash-licence-on-2017-06-06.html
+bda491fd49c2c0d7ac50a94f48f97085d754d1c99e910137a6e28a97c458076f  unsplash-licence-on-2017-06-06.pdf

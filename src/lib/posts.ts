@@ -4,9 +4,10 @@ import type { Where } from 'payload';
 import type { ShapeName } from '@/content/shapes';
 import type { Category, Media, Post } from '@/payload-types';
 import { cms, hasCms } from './cms';
+import type { Measured } from './tone';
 
 export type Topic = Pick<Category, 'name' | 'heading' | 'intro'> & { slug: string };
-export type Card = { slug: string; title: string; summary: string; date: string; updated: string; minutes: number; topic?: Topic; cover?: { src: string; alt: string; width: number; height: number }; shape: ShapeName; ground: string };
+export type Card = { slug: string; title: string; summary: string; date: string; updated: string; minutes: number; topic?: Topic; cover?: { src: string; alt: string; width: number; height: number } & Measured; shape: ShapeName; ground: string };
 export type Article = Card & { id: number | string; body: Post['body']; seoTitle: string; seoDescription: string };
 
 export const PER_PAGE = 12;
@@ -26,7 +27,7 @@ function toCard(p: Post): Card {
     slug: p.slug!, title: p.title, summary: p.summary, date: p.publishedAt ?? p.createdAt, updated: p.updatedAt,
     minutes: Math.max(1, Math.round(words(p.body) / 220)),
     topic: c && typeof c === 'object' ? { name: c.name, slug: c.slug!, heading: c.heading, intro: c.intro } : undefined,
-    cover: m && typeof m === 'object' && m.url ? { src: m.url.replace(/^https?:\/\/[^/]+/, ''), alt: m.alt, width: m.width ?? 1600, height: m.height ?? 900 } : undefined,
+    cover: m && typeof m === 'object' && m.url ? { src: m.url.replace(/^https?:\/\/[^/]+/, ''), alt: m.alt, width: m.width ?? 1600, height: m.height ?? 900, light: m.light, colour: m.colour, focalX: m.focalX, focalY: m.focalY } : undefined,
     shape: (p.shape ?? 'balanced-bars') as ShapeName, ground: p.ground ?? 'honey',
   };
 }

@@ -4,7 +4,7 @@ import { Opening, Prop } from '@/components/Opening';
 import { PageEnd } from '@/components/Page';
 import { RequestForm } from '@/components/RequestForm';
 import { Shape } from '@/components/Shape';
-import { bookDemo, help } from '@/content/nav';
+import { bookDemo, email, help } from '@/content/nav';
 import { getPage } from '@/content/pages';
 import { getWhatsapp } from '@/lib/prices';
 import { pageMetadata } from '@/lib/seo';
@@ -32,7 +32,11 @@ export default async function ContactPage() {
           {ways.map((w) => <li key={w.title} className={`is-${w.tint}`}><Shape name={w.shape} sizes="(max-width: 899px) 80vw, 30vw" /><div className="glass"><h2>{w.title}</h2><p>{w.text}</p>{w.link}</div></li>)}
         </ul>
         <section className="contact-form" id="message">
-          <div><h2 data-reveal="words"><Lines text={'Leave us\na message'} /></h2><p className="soft" data-reveal="lines">Four short boxes. Tell us how to reach you and we will reply.</p>{whatsapp.length > 0 && <ul className="contact-whatsapp">{whatsapp.map((w) => <li key={w.name}><Button href={w.href} kind="clear">WhatsApp, {w.name}</Button></li>)}</ul>}</div>
+          <div><h2 data-reveal="words"><Lines text={'Leave us\na message'} /></h2><p className="soft" data-reveal="lines">Four short boxes. Tell us how to reach you and we will reply.</p>
+            <ul className="contact-whatsapp">
+              {whatsapp.length > 0 ? whatsapp.map((w) => <li key={w.name}><Button href={w.href} kind="clear">WhatsApp, {w.name}</Button></li>) : <li className="contact-soon">WhatsApp <span>Coming soon</span></li>}
+              {email ? <li><Button href={`mailto:${email}`} kind="clear">{email}</Button></li> : <li className="contact-soon">Email <span>Coming soon</span></li>}
+            </ul></div>
           <div className="contact-form__panel"><RequestForm kind="message" button="Send message" thanks={{ title: 'Message received', text: 'Thank you. We will reply to the phone number or email you gave us.' }} fields={[
             { name: 'topic', label: 'What is it about?', kind: 'select', options: ['Moz Rewards for my shop', 'Support for my shop', 'My gold or a reward', 'Something else'].map((t) => ({ value: t, name: t })) },
             { name: 'name', label: 'Your name', auto: 'name', pair: true }, { name: 'contact', label: 'Phone or email', pair: true }, { name: 'note', label: 'Your message', kind: 'area' }]} /></div>

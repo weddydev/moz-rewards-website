@@ -8,7 +8,7 @@ const config: NextConfig = {
   // The site and the CMS have separate root layouts, so unknown addresses need a page of their own
   experimental: { globalNotFound: true },
   // Files the server reads by name, which the build cannot see for itself
-  outputFileTracingIncludes: { '/share/[...path]': ['./src/assets/*'] },
+  outputFileTracingIncludes: { '/share/[...path]': ['./src/assets/*'], '/blog': ['./src/scripts/pictures/*'] },
   images: { formats: ['image/avif', 'image/webp'], qualities: [60, 75, 85], minimumCacheTTL: 31536000 },
   async headers() {
     return [

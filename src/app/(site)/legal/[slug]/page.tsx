@@ -33,8 +33,8 @@ export default async function LegalPage({ params }: Props) {
         <nav className="legal__side" aria-label="On this page"><b>On this page</b><ul>{contents[slug].map((c) => <li key={c}><a href={`#${id(c)}`}>{c}</a></li>)}</ul>
           <ul style={{ marginTop: 32 }}>{childPages('/legal').filter((p) => p !== page).map((p) => <li key={p.path}><Link href={p.path}>{p.name}</Link></li>)}</ul></nav>
         <article className="legal__body">
-          <h1>{page.h1}</h1><p className="legal__draft">Draft, awaiting legal review. Nothing on this page is in force yet.</p>
-          {contents[slug].map((c) => <section key={c}><h2 id={id(c)}>{c}</h2><p>To be completed by our solicitor before launch.</p></section>)}
+          <h1>{page.h1}</h1><p className="legal__draft">This page is still being written. This website has no advertising and does not track you. Its one cookie remembers the region you pick for prices. If you send us a form, we keep what you typed so that we can reply.</p>
+          {contents[slug].map((c) => <section key={c}><h2 id={id(c)}>{c}</h2><p>This part is on its way. Until then, <Link href="/contact">ask us</Link> and we will answer you directly.</p></section>)}
         </article>
       </main>
       <Closing title={'Questions first?\nAsk us'} text="We would rather explain it than hide it." />

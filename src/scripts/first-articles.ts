@@ -1,4 +1,4 @@
-/** Three articles to start the blog. They arrive as drafts: the owner reads, changes and publishes them. */
+/** Three articles to start the blog. The owner can change or remove them in the CMS. The photos are CC0, see src/content/image-credits.ts. */
 export const topics = [
   { name: 'Loyalty', heading: 'Running a loyalty programme', order: 1, intro: 'How to choose rewards, set the numbers and run a loyalty programme that a small shop can keep up all year.' },
   { name: 'Regulars', heading: 'Bringing customers back', order: 2, intro: 'Ideas for quiet days, lapsed customers and birthdays, for shops, cafés, restaurants, salons and small hotels.' },
@@ -7,7 +7,7 @@ export const topics = [
 
 export const articles = [
   {
-    title: 'Paper stamp cards or digital: how to choose', topic: 'Loyalty', shape: 'balanced-bars', ground: 'lilac',
+    title: 'Paper stamp cards or digital: how to choose', topic: 'Loyalty', shape: 'balanced-bars', ground: 'lilac', photo: { file: 'paper-and-coffee-1.webp', y: 62, alt: 'Paper notebooks, a pen and a cup of coffee on a wooden table' },
     seoTitle: 'Paper Stamp Cards or Digital Loyalty? How to Choose', seoDescription: 'Paper stamp cards are cheap and simple. Digital ones are harder to lose and tell you who came back. Five questions to help a small shop choose.',
     summary: 'Paper works when you only want to say thank you. Digital works when you also want to know who came back, reach people who agreed to hear from you, and stop cards from being lost.',
     body: `Both kinds of card make the same promise: come back, and something good will be waiting. The difference is in what happens between the visits.
@@ -45,7 +45,7 @@ Honour every paper card that is already out there. Pick a date, tell customers a
 You can see [what a digital card looks like here](https://mozrewards.com/features/gold-vault).`,
   },
   {
-    title: 'How to fill a quiet Tuesday', topic: 'Regulars', shape: 'ind-retail', ground: 'mint',
+    title: 'How to fill a quiet Tuesday', topic: 'Regulars', shape: 'ind-retail', ground: 'mint', photo: { file: 'empty-tables-1.webp', y: 45, alt: 'Empty wooden tables and folding chairs outside a restaurant' },
     seoTitle: 'How to Fill a Quiet Tuesday in Your Shop or Café', seoDescription: 'A quiet day needs one clear offer, sent to people who already like you, at an hour you can staff. A simple four-week plan for small shops.',
     summary: 'Pick one quiet hour, give your regulars one clear reason to choose it, and keep it the same for four weeks. Then look at what happened before you change anything.',
     body: `Most slow days are not a mystery. People have habits, and your shop is not in their Tuesday yet. A habit needs a clear reason and a little repetition.
@@ -78,7 +78,7 @@ Put the same hours side by side: four weeks before, four weeks with the offer. L
 Our [happy hours are built for this](https://mozrewards.com/features/offers), but a notepad and a sign on the counter will get you started today.`,
   },
   {
-    title: 'How to ask for Google reviews fairly in the UK', topic: 'Fair and legal', shape: 'pebble', ground: 'gold',
+    title: 'How to ask for Google reviews fairly in the UK', topic: 'Fair and legal', shape: 'pebble', ground: 'gold', photo: { file: 'three-cups-1.webp', y: 42, alt: 'Three people holding their cups of coffee together' },
     seoTitle: 'How to Ask for Google Reviews Fairly in the UK', seoDescription: 'Ask every customer in the same way, never offer anything in return, and leave the rating to them. What UK rules and Google say, in plain English.',
     summary: 'Ask everyone in the same way, offer nothing in return, and leave the words and the rating to the customer. That keeps you on the right side of both UK rules and Google.',
     body: `This is general information and not legal advice. Rules change, so check the pages we link to.

@@ -15,6 +15,8 @@ export const companyLinks = [getPage('/pricing'), getPage('/how-it-works'), getP
 /** Filled in when the owner supplies them. Empty means nothing is shown: we never link to accounts that do not exist. */
 export const social: { name: string; href: string }[] = [];
 export const whatsapp: string | null = null;
+/** Both show as "coming soon" on the contact page until they are filled in here (WhatsApp numbers can also be added per region in the CMS) */
+export const email: string | null = null;
 
 export const regions = [
   { code: 'gb', name: 'United Kingdom', currency: '£ GBP', symbol: '£' },
