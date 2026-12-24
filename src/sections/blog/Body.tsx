@@ -21,7 +21,7 @@ export function Body({ body }: { body: Tree }) {
   return (
     <>
       <RichText data={part(0, cut) as never} converters={converters} className="prose-body" />
-      <aside className="post-demo"><Shape name="disc-spiral" sizes="520px" /><div className="glass"><h2>See it at your own counter</h2><p>A short demo, with your shop in mind.</p><Button href={bookDemo.href}>{bookDemo.name}</Button></div></aside>
+      <aside className="post-demo"><Shape name="disc-spiral" sizes="(max-width: 899px) 63vw, 520px" /><div className="glass"><h2>See it at your own counter</h2><p>A short demo, with your shop in mind.</p><Button href={bookDemo.href}>{bookDemo.name}</Button></div></aside>
       {cut < all.length && <RichText data={part(cut) as never} converters={converters} className="prose-body" />}
     </>
   );

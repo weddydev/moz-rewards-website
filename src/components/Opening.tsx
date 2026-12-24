@@ -49,7 +49,7 @@ export function At({ l, t, w, h, z, r, className = '', style, speed, children }:
 export function Prop({ name, l, t, w, z, r, flip, shadow, speed, wait, className = '' }: { name: ShapeName; l: number; t: number; w: number; z?: number; r?: number; flip?: boolean; shadow?: string; speed?: number; wait?: boolean; className?: string }) {
   return (
     <At l={l} t={t} w={w} z={z} r={r} speed={speed} className={`prop ${className}`} style={flip ? { scale: '-1 1' } : undefined}>
-      <Shape name={name} eager={!wait} sizes={`(max-width: 899px) 100vw, ${Math.round((w / 1440) * 100)}vw`} style={shadow ? { filter: `drop-shadow(${shadow})` } : undefined} />
+      <Shape name={name} eager={!wait} sizes={`(max-width: 899px) ${Math.min(100, Math.round(w / 8))}vw, ${Math.round((w / 1440) * 100)}vw`} style={shadow ? { filter: `drop-shadow(${shadow})` } : undefined} />
     </At>
   );
 }

@@ -34,7 +34,7 @@ export function Calculator({ symbol = '£', start = {}, title = calculator.title
   return (
     <div className="calc" data-arrive>
       <h2><Lines text={title} /></h2>
-      <div className="calc__discs" style={{ rotate: `${Math.min(8, Math.max(-2, Math.log10(Math.max(1, total) / 624) * 6)).toFixed(2)}deg` }}><Shape name="disc-spiral" sizes="640px" /></div>
+      <div className="calc__discs" style={{ rotate: `${Math.min(8, Math.max(-2, Math.log10(Math.max(1, total) / 624) * 6)).toFixed(2)}deg` }}><Shape name="disc-spiral" sizes="(max-width: 899px) 63vw, 640px" /></div>
       <div className="glass calc__card">
         <p className="calc__label">{calculator.label}</p>
         <output ref={shown} className="calc__total" htmlFor={sliders.map((s) => id + s.key).join(' ')}>{money(total)}</output>
