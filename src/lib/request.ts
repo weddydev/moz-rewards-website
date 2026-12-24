@@ -3,6 +3,8 @@ import { appendFile, mkdir } from 'node:fs/promises';
 import { headers } from 'next/headers';
 import path from 'node:path';
 import { z } from 'zod';
+import { cms, hasCms } from './cms';
+import { tellSales } from './mail';
 
 export type FormState = { ok?: boolean; fail?: string; errors?: Record<string, string>; values?: Record<string, string> };
 
@@ -33,8 +35,12 @@ async function human(token: string, address: string) {
   return res?.ok ? ((await res.json()) as { success: boolean }).success : false;
 }
 
-/** Until the CMS arrives, requests are kept as lines in a private file. Without one we say so instead of pretending. */
-async function save(kind: FormKind, data: object) {
+/** Requests go into the CMS. Without one they are lines in a private file, and without that we say so instead of pretending. */
+async function save(kind: FormKind, data: { name: string; contact: string } & Record<string, string | undefined>) {
+  if (hasCms()) {
+    try { await (await cms()).create({ collection: 'demo-requests', data: { kind, ...data }, overrideAccess: true }); return true; }
+    catch (error) { console.error('A request could not be saved in the CMS', error instanceof Error ? error.message : ''); }
+  }
   const file = process.env.REQUESTS_FILE;
   if (!file) return false;
   try {
@@ -55,5 +61,7 @@ export async function sendRequest(_: FormState, form: FormData): Promise<FormSta
   if (tooMany(address)) return { values, fail: 'You have sent several requests in the last hour. Please try again later.' };
   if (!(await human(values['cf-turnstile-response'] ?? '', address))) return { values, fail: 'We could not check that you are a person. Please try again.' };
   if (!(await save(kind, checked.data))) return { values, fail: 'We could not save your request just now, so nothing has been sent. Your words are still here: please try again in a few minutes.' };
+  const { name, contact: reach, ...rest } = checked.data as { name: string; contact: string } & Record<string, string | undefined>;
+  await tellSales(`New ${kind === 'message' ? 'message' : 'demo request'} from ${name}`, [['Name', name], ['Contact', reach], ...Object.entries(rest)]);
   return { ok: true };
 }

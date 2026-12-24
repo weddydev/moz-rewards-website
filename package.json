@@ -2,6 +2,7 @@
   "name": "moz-rewards-website",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=22"
   },
@@ -14,13 +15,23 @@
     "film": "node tools/film.mjs --url http://localhost:3000 --scenes tools/scenes.json",
     "look": "node tools/look.mjs --url http://localhost:3000",
     "seo": "node tools/seo-check.mjs http://localhost:3000",
+    "cms:map": "payload generate:importmap && payload generate:types",
+    "cms:seed": "payload run src/scripts/seed.ts",
+    "cms:migration": "payload migrate:create",
     "vitals": "node tools/vitals.mjs http://localhost:3000"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@payloadcms/db-postgres": "^3.97.0",
+    "@payloadcms/next": "^3.97.0",
+    "@payloadcms/plugin-seo": "^3.97.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
+    "@payloadcms/ui": "^3.97.0",
+    "graphql": "^16.15.0",
     "gsap": "^3.15.1",
     "lenis": "^1.3.32",
     "next": "^16.5.3",
+    "payload": "^3.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

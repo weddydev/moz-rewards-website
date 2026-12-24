@@ -21,7 +21,8 @@ export function proxy(request: NextRequest) {
     return response;
   }
   if (PRODUCT.includes(first)) return NextResponse.redirect(APP_URL + pathname + search, 301);
-  if (first === 'cms-api') return gone(); // the CMS answers on its own host only
+  // The CMS answers on its own host only. Pictures in published articles are the exception, for reading.
+  if (first === 'cms-api' && !(request.method === 'GET' && pathname.startsWith('/cms-api/media/file/'))) return gone();
   return NextResponse.next();
 }
 

@@ -17,7 +17,7 @@ export function pageMetadata(page: Page): Metadata {
 /** Home, then the overview page when there is one, then the page itself */
 export function breadcrumbs(page: Page): Page[] {
   if (page.path === '/') return [getPage('/')];
-  const parent = page.path.startsWith('/features/') ? [getPage('/features')] : [];
+  const parent = page.path.startsWith('/features/') ? [getPage('/features')] : /^\/blog\//.test(page.path) ? [getPage('/blog')] : [];
   return [getPage('/'), ...parent, page];
 }
 
@@ -37,4 +37,13 @@ export function pageGraph(page: Page) {
       }]),
     ],
   };
+}
+
+type Written = { slug: string; title: string; summary: string; seoTitle: string; seoDescription: string; date: string; updated: string; cover?: { src: string }; shape: string };
+/** An article: the page itself plus a BlogPosting written and published by the company */
+export function articleGraph(a: Written) {
+  const graph = pageGraph({ path: `/blog/${a.slug}`, name: a.title, title: a.seoTitle, description: a.seoDescription, h1: a.title, intro: a.summary, updated: a.updated });
+  const url = `${SITE_URL}/blog/${a.slug}`, org = { '@id': `${SITE_URL}/#organization` };
+  graph['@graph'].push({ '@type': 'BlogPosting', '@id': `${url}#article`, headline: a.title, description: a.seoDescription, image: SITE_URL + (a.cover?.src ?? `/blobs/${a.shape}.webp`), datePublished: a.date, dateModified: a.updated, author: org, publisher: org, mainEntityOfPage: { '@id': `${url}#webpage` }, inLanguage: 'en-GB' } as never);
+  return graph;
 }

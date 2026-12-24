@@ -13,3 +13,5 @@ next-env.d.ts
 # installed skills: third-party files, reinstall from docs/12-TOOLS-AND-SKILLS.md
 /.claude/skills/
 /.dev/
+# pictures uploaded in the local CMS
+/media/

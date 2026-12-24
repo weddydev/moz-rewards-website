@@ -8,7 +8,7 @@ import { Shape } from '@/components/Shape';
 import { bookDemo, getStarted } from '@/content/nav';
 import { pageFaq } from '@/content/page-faq';
 import { getPage } from '@/content/pages';
-import { included, plans } from '@/content/plans';
+import { getPlans } from '@/lib/prices';
 import { pageMetadata } from '@/lib/seo';
 import { u } from '@/lib/u';
 import { Price, RegionCalculator, RegionProvider, RegionSelect } from '@/sections/pricing/region';
@@ -16,11 +16,11 @@ import { Bento } from '@/sections/shared/Bento';
 
 const page = getPage('/pricing');
 export const metadata = pageMetadata(page);
-const [month, life] = plans;
-const Included = () => <ul>{included.map((f) => <li key={f}><i aria-hidden>✓</i>{f}</li>)}</ul>;
+const Included = ({ list }: { list: string[] }) => <ul>{list.map((f) => <li key={f}><i aria-hidden>✓</i>{f}</li>)}</ul>;
 const Call = ({ priced, kind }: { priced: boolean; kind: 'ink' | 'gold' }) => priced ? <Button href={getStarted.href} kind={kind}>{getStarted.name}</Button> : <Button href={bookDemo.href} kind={kind}>{bookDemo.name}</Button>;
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const [month, life] = await getPlans();
   return (
     <>
       <main>
@@ -28,12 +28,12 @@ export default function PricingPage() {
           <Opening page={page} title={'One plan.\nPay your way.'} background="var(--color-canvas)" top={150} size={62} width={430} view={[540, 130, 860, 640]} className="pricing-open" pills={<RegionSelect />}>
             <div className="pricing-open__discs"><Prop name="disc-spiral" l={40} t={470} w={600} /></div>
             <section className="plan is-month" style={{ left: u(560), top: u(150), width: u(390), height: u(600), zIndex: 3 }}>
-              <h2>{month.name}</h2><Price prices={month.price} /><p className="plan__period">{month.period}</p><Call priced={Object.keys(month.price).length > 0} kind="ink" /><Included />
+              <h2>{month.name}</h2><Price prices={month.price} /><p className="plan__period">{month.period}</p><Call priced={Object.keys(month.price).length > 0} kind="ink" /><Included list={month.features} />
             </section>
             <At l={1326} t={124} w={116} h={116} z={2}><Bracket turn={90} className="is-in" /></At>
             <section className="plan is-life" style={{ left: u(972), top: u(150), width: u(396), height: u(600), zIndex: 3 }}>
               <Shape name="bloom" sizes="560px" className="plan__bloom" />
-              <div className="glass"><h2>{life.name}</h2><Price prices={life.price} /><p className="plan__period">{life.period}</p><Call priced={Object.keys(life.price).length > 0} kind="gold" /><Included /></div>
+              <div className="glass"><h2>{life.name}</h2><Price prices={life.price} /><p className="plan__period">{life.period}</p><Call priced={Object.keys(life.price).length > 0} kind="gold" /><Included list={life.features} /></div>
             </section>
           </Opening>
           <Bento title={'The same product,\nwhichever way you pay'} text="Nothing held back for a bigger plan. Every shop gets all of it." tiles={[
