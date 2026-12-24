@@ -6,7 +6,7 @@ const config: NextConfig = {
   trailingSlash: false,
   // The site and the CMS have separate root layouts, so unknown addresses need a page of their own
   experimental: { globalNotFound: true },
-  images: { formats: ['image/avif', 'image/webp'] },
+  images: { formats: ['image/avif', 'image/webp'], qualities: [75, 85], minimumCacheTTL: 31536000 },
   async headers() {
     return [
       {

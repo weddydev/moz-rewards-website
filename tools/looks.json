@@ -1,6 +1,6 @@
 [
   {"name": "01-hero", "goto": "/", "wait": 3500},
-  {"name": "02-tap-story", "goto": "/", "selector": "[data-scene=tap]", "offset": 0, "wait": 5200},
+  {"name": "02-tap-story", "goto": "/", "selector": "[data-scene=tap]", "offset": 0, "wait": 7800},
   {"name": "24-film-start", "goto": "/", "selector": "[data-scene=film]", "offset": 0, "wait": 3000},
   {"name": "25-film-full", "goto": "/", "selector": "[data-scene=film]", "offset": 0.9, "wait": 3000},
   {"name": "09-split-cards", "goto": "/", "selector": "[data-scene=split]", "offset": 0, "wait": 3000},
@@ -25,7 +25,7 @@
   {"name": "22-stack-the-gold", "goto": "/features/stack-the-gold", "wait": 3500},
   {"name": "23-get-the-app", "goto": "/get-the-app", "wait": 3500},
   {"name": "m01-hero", "goto": "/", "wait": 3500},
-  {"name": "m02-tap", "goto": "/", "selector": "[data-scene=tap]", "offset": 0, "wait": 5200},
+  {"name": "m02-tap", "goto": "/", "selector": "[data-scene=tap]", "offset": 0, "wait": 7800},
   {"name": "m04-film", "goto": "/", "selector": "[data-scene=film]", "offset": 0.5, "wait": 3000},
   {"name": "m03-closing", "goto": "/", "selector": "[data-scene=closing]", "offset": 0, "wait": 3000}
 ]

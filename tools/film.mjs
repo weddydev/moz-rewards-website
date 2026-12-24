@@ -2,10 +2,10 @@
 /* Films the running site with scripted input, cuts one contact sheet per scene and stacks it under the
  * matching reference sheet, so differences in order, timing and distance are visible at a glance.
  *   node tools/film.mjs --url http://localhost:3000 --scenes tools/scenes.json [--only B-journey] [--mobile]
- * Needs: npm i -D playwright && npx playwright install chromium, and ffmpeg on PATH (brew install ffmpeg).
+ * Needs: npm i -D playwright sharp && npx playwright install chromium.
  * Output: .film/<scene>.jpg. Every frame carries Chrome's own timestamp, so the times on the sheet are real.   */
 import { chromium } from 'playwright';
-import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -15,13 +15,26 @@ const file = arg('scenes', 'tools/scenes.json');
 const only = arg('only', null);
 const mobile = !!arg('mobile', false);
 const out = arg('out', '.film');
-const scenes = JSON.parse(fs.readFileSync(file, 'utf8')).filter((s) => !only || s.id === only);
+const scenes = JSON.parse(fs.readFileSync(file, 'utf8')).filter((s) => !only || only.split(',').includes(s.id));
 fs.mkdirSync(out, { recursive: true });
 const size = mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'pipe', 'inherit'] });
-const label = (text) => `drawtext=text='${text}':x=10:y=8:fontsize=30:fontcolor=red:box=1:boxcolor=white@0.85`;
+const text = (t, w = 260) => Buffer.from(`<svg width="${w}" height="40"><rect width="${w}" height="40" fill="#fff" fill-opacity=".88"/><text x="10" y="29" font-family="sans-serif" font-size="26" fill="#d00">${t}</text></svg>`);
+/** Tiles of equal size, each with its time in the corner */
+async function sheet(files, times, cols, width) {
+  const tiles = await Promise.all(files.map(async (f, i) => sharp(await sharp(f).resize({ width }).toBuffer()).composite([{ input: text(times[i], 130), left: 0, top: 0 }]).toBuffer({ resolveWithObject: true })));
+  const h = tiles[0].info.height, rows = Math.ceil(tiles.length / cols);
+  return sharp({ create: { width: cols * (width + 4) - 4, height: rows * (h + 4) - 4, channels: 3, background: '#000' } }).composite(tiles.map((t, i) => ({ input: t.data, left: (i % cols) * (width + 4), top: Math.floor(i / cols) * (h + 4) }))).jpeg({ quality: 88 }).toBuffer();
+}
+/** One picture under the other, each with its name above it */
+async function stack(parts) {
+  const W = 1874, done = await Promise.all(parts.map(async ([name, input]) => ({ name, ...(await sharp(input).resize({ width: W }).toBuffer({ resolveWithObject: true })) })));
+  let y = 0; const layers = [];
+  for (const d of done) { layers.push({ input: text(d.name), left: 0, top: y + 8 }, { input: d.data, left: 0, top: y + 56 }); y += d.info.height + 56; }
+  return sharp({ create: { width: W, height: y, channels: 3, background: '#fff' } }).composite(layers).jpeg({ quality: 84 }).toBuffer();
+}
 
-const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+// Real Chrome with the graphics card: without it frames are painted by the processor and movement looks slower than it is
+const browser = await chromium.launch(process.env.SOFTWARE ? {} : { channel: 'chrome', args: ['--headless=new', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 for (const s of scenes) {
   const tmp = fs.mkdtempSync(path.join(out, 'tmp-'));
   const ctx = await browser.newContext({ viewport: size, isMobile: mobile, hasTouch: mobile });
@@ -47,7 +60,7 @@ for (const s of scenes) {
   const left = (mark + s.dur) * 1000 - Date.now() + 300;
   if (left > 0) await page.waitForTimeout(left);
   await cdp.send('Page.stopScreencast'); await ctx.close();
-  const cols = 3, rows = 4, count = cols * rows;
+  const cols = 3, count = 12;
   // Chrome sends a frame only when something changes, so each tile shows the last frame painted before its moment.
   for (let i = 0; i < count; i++) {
     const t = mark + (s.dur * i) / count;
@@ -55,13 +68,10 @@ for (const s of scenes) {
     fs.writeFileSync(path.join(tmp, `f${String(i).padStart(2, '0')}.jpg`), Buffer.from(f.data, 'base64'));
   }
   const seen = frames.filter((x) => x.t >= mark && x.t <= mark + s.dur).length;
-  const mine = path.join(out, `${s.id}${mobile ? '-mobile' : ''}-build.jpg`);
-  ff('-framerate', '1', '-i', path.join(tmp, 'f%02d.jpg'), '-vf', `scale=${mobile ? 300 : 622}:-2,${label(`%{eif\\:t*${Math.round((s.dur / count) * 1000)}\\:d} ms`)},tile=${cols}x${rows}:padding=4`, '-frames:v', '1', '-q:v', '3', mine);
+  const files = Array.from({ length: count }, (_, i) => path.join(tmp, `f${String(i).padStart(2, '0')}.jpg`));
+  const mine = await sheet(files, files.map((_, i) => `${Math.round((s.dur / count) * 1000 * i)} ms`), cols, mobile ? 300 : 622);
   const final = path.join(out, `${s.id}${mobile ? '-mobile' : ''}.jpg`);
-  if (s.reference && fs.existsSync(s.reference) && !mobile) {
-    ff('-i', s.reference, '-i', mine, '-filter_complex', `[0]scale=1874:-2,pad=iw:ih+56:0:56:white,${label('REFERENCE')}[a];[1]scale=1874:-2,pad=iw:ih+56:0:56:white,${label('OUR BUILD')}[b];[a][b]vstack`, '-q:v', '4', final);
-    fs.rmSync(mine);
-  } else fs.renameSync(mine, final);
+  fs.writeFileSync(final, s.reference && fs.existsSync(s.reference) && !mobile ? await stack([['REFERENCE', s.reference], ['OUR BUILD', mine]]) : mine);
   fs.rmSync(tmp, { recursive: true });
   console.log(`${errors.length ? 'ERRORS' : 'ok    '} ${s.id.padEnd(22)} ${final}  (${Math.round(seen / s.dur)} fps captured)${errors.length ? '\n  ' + errors.join('\n  ') : ''}`);
 }
