@@ -48,4 +48,10 @@ The site is at http://localhost:3000 and the CMS at http://cms.localhost:3000/ad
 After changing a collection: `npm run cms:map`, then `npm run cms:migration`. The server applies new migrations when it starts.
 
 ## Put it on the server
-`Dockerfile` builds one image, `deploy/compose.yaml` runs it with its own database, `deploy/backup.sh` makes the nightly encrypted copies. A tag such as `v1.0.0` builds the image on GitHub.
+1. A tag such as `v1.0.0` builds one image on GitHub.
+2. On the server, put `compose.yaml`, `backup.sh` and `warm.mjs` from `deploy/` in `/srv/moz-website`, with two private files: `server.env` (`IMAGE`, `POSTGRES_PASSWORD`, `TUNNEL_TOKEN`, `BACKUP_PASSPHRASE`) and `web.env` (see `.env.example`).
+3. `docker compose --env-file server.env up -d` starts the site and its database. Nothing is public yet.
+4. `docker compose --env-file server.env exec -T web node --input-type=module - < warm.mjs` prepares every picture. The first time takes a few minutes.
+5. `docker compose --env-file server.env --profile live up -d` starts the tunnel, and the site is live.
+
+To go back, set the previous version in `IMAGE` and repeat step 5. `backup.sh` makes the nightly encrypted copies; how to restore is written at the end of it.

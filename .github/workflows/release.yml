@@ -12,5 +12,5 @@ jobs:
       - name: Build and push
         run: |
           image=ghcr.io/${{ github.repository }}
-          docker build --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="${{ vars.TURNSTILE_SITE_KEY }}" -t "$image:${{ github.ref_name }}" -t "$image:latest" .
-          docker push --all-tags "$image"
+          docker build --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="${{ vars.TURNSTILE_SITE_KEY }}" -t "$image:${{ github.ref_name }}" .
+          docker push "$image:${{ github.ref_name }}"

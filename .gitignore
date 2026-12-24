@@ -15,3 +15,6 @@ next-env.d.ts
 /.dev/
 # pictures uploaded in the local CMS
 /media/
+
+# Private settings on the server
+*.env

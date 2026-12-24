@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { APP_URL } from './lib/site';
+import { APP_URL, SITE_URL } from './lib/site';
 
 const CMS_HOST = process.env.CMS_HOST ?? 'cms.mozrewards.com';
 
@@ -31,6 +31,8 @@ export function proxy(request: NextRequest) {
     response.headers.set('Content-Security-Policy', editor);
     return response;
   }
+  // One address for every page
+  if (host.startsWith('www.')) return NextResponse.redirect(SITE_URL + pathname + search, 301);
   if (PRODUCT.includes(first)) return NextResponse.redirect(APP_URL + pathname + search, 301);
   // The CMS answers on its own host only. Pictures in published articles are the exception, for reading.
   if (first === 'cms-api' && !(request.method === 'GET' && pathname.startsWith('/cms-api/media/file/'))) return gone();

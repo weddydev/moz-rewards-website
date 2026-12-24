@@ -1,25 +1,44 @@
-# On the server: docker compose --env-file .env up -d      (the .env follows .env.example)
+# The website, its database and its own Cloudflare Tunnel. Nothing here touches the product, and no port is opened on the server.
+# Two private files sit beside this one. server.env: IMAGE, POSTGRES_PASSWORD, TUNNEL_TOKEN, BACKUP_PASSPHRASE. web.env: follows .env.example.
+#   docker compose --env-file server.env up -d
+#   docker compose --env-file server.env exec -T web node --input-type=module - < warm.mjs
 name: moz-website
 services:
   web:
-    image: ${IMAGE:-ghcr.io/weddydev/moz-rewards-website:latest}
+    # Always a fixed version, such as ghcr.io/weddydev/moz-rewards-website:v1.0.0, so going back is one line
+    image: ${IMAGE:?set a fixed version in server.env}
     restart: unless-stopped
-    env_file: .env
+    env_file: web.env
+    environment: { DATABASE_URL: 'postgresql://website:${POSTGRES_PASSWORD:?set it in server.env}@database:5432/website' }
     depends_on: { database: { condition: service_healthy } }
     volumes: [media:/data/media, pictures:/app/.next/cache/images]
-    networks: [inside, proxy]
+    networks: [inside, outside]
     deploy: { resources: { limits: { cpus: '1', memory: 1G } } }
     security_opt: ['no-new-privileges:true']
   database:
     image: postgres:17-alpine
     restart: unless-stopped
-    environment: { POSTGRES_USER: website, POSTGRES_DB: website, POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:?set it in .env}' }
+    environment: { POSTGRES_USER: website, POSTGRES_DB: website, POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:?set it in server.env}' }
     volumes: [database:/var/lib/postgresql/data]
     networks: [inside]
     healthcheck: { test: ['CMD-SHELL', 'pg_isready -U website'], interval: 10s, timeout: 3s, retries: 10 }
+    deploy: { resources: { limits: { cpus: '1', memory: 512M } } }
+    security_opt: ['no-new-privileges:true']
+  # Cloudflare dashboard: point mozrewards.com, www and cms at http://web:3000, and put cms behind Cloudflare Access.
+  # Started only with: docker compose --env-file server.env --profile live up -d
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: [live]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment: { TUNNEL_TOKEN: '${TUNNEL_TOKEN:-}' }
+    depends_on: { web: { condition: service_healthy } }
+    networks: [outside]
+    deploy: { resources: { limits: { cpus: '0.5', memory: 128M } } }
+    security_opt: ['no-new-privileges:true']
 # pictures: finished picture sizes, kept between releases. A changed picture needs a new file name, or an empty volume
 volumes: { media: {}, database: {}, pictures: {} }
 networks:
-  inside: {}
-  # The network your reverse proxy already uses
-  proxy: { external: true, name: '${PROXY_NETWORK:-proxy}' }
+  # The database has no way in or out except through the website
+  inside: { internal: true }
+  outside: {}
