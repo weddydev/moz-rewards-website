@@ -5,11 +5,13 @@ import { SITE_NAME, SITE_URL } from './site';
 const absolute = (path: string) => SITE_URL + (path === '/' ? '' : path);
 
 export function pageMetadata(page: Page): Metadata {
+  const images = [{ url: absolute(`/share/${page.path === '/' ? 'home' : page.path.slice(1).split('?')[0]}`), width: 1200, height: 630, alt: page.h1 }];
   return {
     title: page.title,
     description: page.description,
     alternates: { canonical: absolute(page.path) },
-    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_GB', url: absolute(page.path), title: page.title, description: page.description },
+    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_GB', url: absolute(page.path), title: page.title, description: page.description, images },
+    twitter: { card: 'summary_large_image', title: page.title, description: page.description, images },
     ...(page.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

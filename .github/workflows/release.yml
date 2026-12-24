@@ -1,0 +1,16 @@
+name: Release
+# A version tag, such as v1.0.0, builds the image the server runs. Going live stays a deliberate step on the server.
+on:
+  push: { tags: ['v*'] }
+permissions: { contents: read, packages: write }
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build and push
+        run: |
+          image=ghcr.io/${{ github.repository }}
+          docker build --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="${{ vars.TURNSTILE_SITE_KEY }}" -t "$image:${{ github.ref_name }}" -t "$image:latest" .
+          docker push --all-tags "$image"

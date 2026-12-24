@@ -1,0 +1,24 @@
+# On the server: docker compose --env-file .env up -d      (the .env follows .env.example)
+name: moz-website
+services:
+  web:
+    image: ${IMAGE:-ghcr.io/weddydev/moz-rewards-website:latest}
+    restart: unless-stopped
+    env_file: .env
+    depends_on: { database: { condition: service_healthy } }
+    volumes: [media:/data/media]
+    networks: [inside, proxy]
+    deploy: { resources: { limits: { cpus: '1', memory: 1G } } }
+    security_opt: ['no-new-privileges:true']
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: website, POSTGRES_DB: website, POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:?set it in .env}' }
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [inside]
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U website'], interval: 10s, timeout: 3s, retries: 10 }
+volumes: { media: {}, database: {} }
+networks:
+  inside: {}
+  # The network your reverse proxy already uses
+  proxy: { external: true, name: '${PROXY_NETWORK:-proxy}' }

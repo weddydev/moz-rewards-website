@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.github
+.dev
+.look
+.film
+.shapes
+.claude
+.env*
+!.env.example
+reference
+starter
+docs
+media
+tools
+*.tsbuildinfo

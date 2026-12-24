@@ -7,6 +7,8 @@ const config: NextConfig = {
   trailingSlash: false,
   // The site and the CMS have separate root layouts, so unknown addresses need a page of their own
   experimental: { globalNotFound: true },
+  // Files the server reads by name, which the build cannot see for itself
+  outputFileTracingIncludes: { '/share/[...path]': ['./src/assets/*'] },
   images: { formats: ['image/avif', 'image/webp'], qualities: [75, 85], minimumCacheTTL: 31536000 },
   async headers() {
     return [
@@ -14,6 +16,7 @@ const config: NextConfig = {
         source: '/:path*',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },

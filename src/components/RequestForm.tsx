@@ -2,6 +2,7 @@
 import { useActionState, useEffect, useId, useRef, type ReactNode } from 'react';
 import { sendRequest, type FormKind, type FormState } from '@/lib/request';
 import { Ingot } from './Ingot';
+import { Turnstile } from './Turnstile';
 
 export type Field = { name: string; label: string; kind?: 'text' | 'select' | 'area'; options?: { value: string; name: string }[]; auto?: string; pair?: boolean };
 
@@ -34,6 +35,7 @@ export function RequestForm({ kind, fields, button, thanks, head }: { kind: Form
         {rest.map(one)}
         <input type="hidden" name="kind" value={kind} />
         <div className="form__trap" aria-hidden><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        <Turnstile attempt={state} />
         <button type="submit" className="btn btn-gold" disabled={busy}>{busy ? 'Sending' : button}</button>
       </form>
     </>
