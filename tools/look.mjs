@@ -14,6 +14,7 @@ let worst = 0;
 for (const l of looks) {
   const m = l.name.startsWith('m'), size = m ? { width: 390, height: 844 } : { width: 1440, height: 900 };
   const page = await browser.newPage({ viewport: size, isMobile: m, hasTouch: m });
+  await page.route('**/film/*.mp4', (r) => r.abort()); // the approved pictures show the film's poster, not its moving preview
   await page.goto(base + l.goto); await page.evaluate(() => document.fonts.ready);
   if (l.selector) await page.evaluate(([q, off]) => { const y = document.querySelector(q).getBoundingClientRect().top + scrollY + off * innerHeight; scrollTo({ top: y, behavior: 'instant' }); }, [l.selector, l.offset ?? 0]);
   await page.waitForTimeout(l.wait ?? 3000);

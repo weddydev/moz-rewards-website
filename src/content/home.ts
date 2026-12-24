@@ -30,9 +30,14 @@ export const closing = { title: 'Give your regulars\na reason to return', text: 
 export const film = {
   title: 'See it before you try it', text: 'One visit, one tap, one ingot filling with gold.',
   card: 'The launch film',
-  /** Set when the owner's film arrives. Until then the poster shows and there is no play button. */
-  src: null as string | null, length: 'Coming soon',
-};
+  length: '1 min 36, sound on', caption: 'The launch film, sound on',
+  end: 'Ready to see it at your counter?',
+  /** In public/film. Browsers keep these for a year, so a new film needs new file names. Captions are part of the picture. */
+  large: '/film/launch-film-1080.mp4', small: '/film/launch-film-720.mp4', preview: '/film/launch-preview.mp4', still: '/film/launch-film.jpg',
+  seconds: 96, uploaded: '2026-12-24',
+} as const;
+/** Every word spoken in the film, for screen readers and search. Apart from the rest, so that it stays out of the browser's code. */
+export const filmWords = 'Nine stamps. One lost card. And a regular you never see again. What if every visit turned to gold? Meet Moz Rewards. Tap the tag, or scan the code. No plastic. No password. No app to download. Buy a coffee. The shop approves it. And your vault fills, right in front of you. Fill the ingot, and your reward unlocks. Show the code. Enjoy the coffee. Every shop you love, in one beautiful wallet. Daily drops. Happy hours. Offers worth walking in for. Time to kill? Stack some gold. Clear a shelf. Find a bargain. Loved it? Didn\u2019t? Say so. Publicly or privately, it\u2019s your choice. Now, step behind the counter. See who\u2019s in today. Who\u2019s close to a reward. And who\u2019s gone quiet. Winning them back? The offer\u2019s already drafted. And behind it all, a team watching for fraud, and keeping things fair. In your pocket. On the counter. Moz Rewards. Bring your regulars back, beautifully.';
 
 export const split = {
   title: 'Good for the shop.\nLovely for the customer.',

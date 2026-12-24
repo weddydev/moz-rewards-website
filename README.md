@@ -54,4 +54,6 @@ After changing a collection: `npm run cms:map`, then `npm run cms:migration`. Th
 4. `docker compose --env-file server.env exec -T web node --input-type=module - < warm.mjs` prepares every picture. The first time takes a few minutes.
 5. `docker compose --env-file server.env --profile live up -d` starts the tunnel, and the site is live.
 
+**To update,** put the new version in `IMAGE`, then `docker compose --env-file server.env --profile live pull web`, step 5 and step 4.
+
 To go back, set the previous version in `IMAGE` and repeat step 5. `backup.sh` makes the nightly encrypted copies; how to restore is written at the end of it.

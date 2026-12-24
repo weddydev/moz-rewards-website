@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { film, filmWords } from '@/content/home';
 import { getPage, type Page } from '@/content/pages';
 import { SITE_NAME, SITE_URL } from './site';
 
@@ -39,6 +40,13 @@ export function pageGraph(page: Page) {
       }]),
     ],
   };
+}
+
+/** Home, plus its launch film */
+export function homeGraph(page: Page) {
+  const graph = pageGraph(page);
+  graph['@graph'].push({ '@type': 'VideoObject', '@id': `${SITE_URL}/#film`, name: `${SITE_NAME}: the launch film`, description: film.text, thumbnailUrl: SITE_URL + film.still, uploadDate: `${film.uploaded}T09:00:00Z`, duration: `PT${film.seconds}S`, contentUrl: SITE_URL + film.large, transcript: filmWords, inLanguage: 'en-GB', publisher: { '@id': `${SITE_URL}/#organization` } } as never);
+  return graph;
 }
 
 type Written = { slug: string; title: string; summary: string; seoTitle: string; seoDescription: string; date: string; updated: string; cover?: { src: string }; shape: string };

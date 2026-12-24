@@ -17,7 +17,7 @@ export default function ImageCreditsPage() {
     <>
       <main className="legal">
         <JsonLd data={pageGraph(page)} />
-        <nav className="legal__side" aria-label="On this page"><b>On this page</b><ul>{credits.map((c) => <li key={c.code}><a href={`#${c.code}`}>{c.name}</a></li>)}</ul>
+        <nav className="legal__side" aria-label="On this page"><b>On this page</b><ul>{credits.map((c) => <li key={c.code}><a href={`#${c.code}`}>{c.name}</a></li>)}<li><a href="#film">The launch film</a></li></ul>
           <ul style={{ marginTop: 32 }}>{childPages('/legal').filter((p) => p !== page).map((p) => <li key={p.path}><Link href={p.path}>{p.name}</Link></li>)}</ul></nav>
         <article className="legal__body">
           <h1>{page.h1}</h1>
@@ -40,6 +40,8 @@ export default function ImageCreditsPage() {
               </div>
             </section>
           ))}
+          <h2 id="film">The launch film</h2>
+          <p>We made the film ourselves, and its screens show sample data. The piano in the music is <Out href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano V3</Out> by Alexander Holm, used under <Out href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</Out>. The other instruments and the sound effects were given to the public under <Out href={licence.href}>{licence.name}</Out>.</p>
         </article>
       </main>
       <Closing title={'Questions first?\nAsk us'} text="We would rather explain it than hide it." />

@@ -16,5 +16,8 @@ next-env.d.ts
 # pictures uploaded in the local CMS
 /media/
 
+# The film as the owner sent it, 183 MB. The website's light copies are in public/film.
+/Moz-Rewards-launch-film-*.mp4
+
 # Private settings on the server
 *.env

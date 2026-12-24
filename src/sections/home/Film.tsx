@@ -1,5 +1,6 @@
 import { Shape } from '@/components/Shape';
-import { film } from '@/content/home';
+import { film, filmWords } from '@/content/home';
+import { FilmPlayer } from './FilmPlayer';
 
 /** H2F. The film's glass frame starts small and tilted, and opens to full width as the visitor scrolls. */
 export function Film() {
@@ -9,13 +10,14 @@ export function Film() {
         <Shape name="endless-loop" sizes="104vw" className="film__loop" data-film-shape="" />
         <div className="film__title" data-film-title><h2>{film.title}</h2><p className="soft">{film.text}</p></div>
         <div className="film__frame glass" data-film-frame>
-          <div className="film__screen film__poster">
+          <FilmPlayer>
             <Shape name="dunes" sizes="110vw" className="film__dunes" />
             <Shape name="ingot-trio" sizes="45vw" className="film__trio" />
-          </div>
+          </FilmPlayer>
           <div className="glass film__card" data-film-label=""><b>{film.card}</b><span>{film.length}</span></div>
         </div>
-        <p className="film__caption">{film.card}, coming soon</p>
+        <p className="film__caption">{film.caption}</p>
+        <p className="sr-only">Every word spoken in the film: {filmWords}</p>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { homeFaq } from '@/content/faq';
 import { closing } from '@/content/home';
 import { getPage } from '@/content/pages';
-import { pageGraph, pageMetadata } from '@/lib/seo';
+import { homeGraph, pageMetadata } from '@/lib/seo';
 import { Counter } from '@/sections/home/Counter';
 import { Film } from '@/sections/home/Film';
 import { Industries } from '@/sections/home/Industries';
@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <>
       <main>
-        <JsonLd data={pageGraph(page)} />
+        <JsonLd data={homeGraph(page)} />
         <Journey />
         <Film />
         <Split />

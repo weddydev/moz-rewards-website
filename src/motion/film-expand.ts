@@ -23,12 +23,30 @@ export function filmExpand(root: HTMLElement) {
   // The label keeps its reading size while the frame around it grows
   const label = root.querySelector('[data-film-label]');
   if (label && !phone) tl.fromTo(label, { scale: 1.5 }, { scale: 1, duration: 0.72 }, 0);
+  // So does the play button, as in the approved picture 24
+  const centre = root.querySelector('[data-film-centre]'), play = root.querySelector<HTMLElement>('[data-film-play]');
+  if (centre && !phone) tl.fromTo(centre, { scale: 1.34 }, { scale: 1, duration: 0.72 }, 0);
+  const stopFollow = play && tier === 'full' ? follow(frame, play) : undefined;
   if (front.length) tl.fromTo(front, { y: 0 }, { y: (i) => (i % 2 ? 150 : 90), duration: 0.72 }, 0);
   // The preview is fetched only when the section is near, and only on strong devices
+  const shown = () => { preview!.dataset.on = ''; };
+  preview?.addEventListener('playing', shown);
   const seen = new IntersectionObserver(([e]) => {
     if (!preview || tier !== 'full' || root.dataset.playing) return;
     if (e.isIntersecting) { if (!preview.src && preview.dataset.src) preview.src = preview.dataset.src; preview.play().catch(() => {}); } else preview.pause();
   }, { rootMargin: '200px' });
   seen.observe(root);
-  return () => { seen.disconnect(); tl.scrollTrigger?.kill(); tl.kill(); };
+  return () => { seen.disconnect(); stopFollow?.(); preview?.removeEventListener('playing', shown); tl.scrollTrigger?.kill(); tl.kill(); };
+}
+
+/** The play button trails the pointer inside the frame, like the pills elsewhere, and goes home when the pointer leaves */
+function follow(frame: HTMLElement, play: HTMLElement) {
+  const x = gsap.quickTo(play, 'x', { duration: 0.35, ease: 'power3' }), y = gsap.quickTo(play, 'y', { duration: 0.35, ease: 'power3' });
+  const move = (e: PointerEvent) => {
+    const box = frame.getBoundingClientRect(), grown = (gsap.getProperty(play.parentElement, 'scaleX') as number) * (box.width / frame.offsetWidth);
+    x((e.clientX - box.left - box.width / 2) / grown); y((e.clientY - box.top - box.height / 2) / grown);
+  };
+  const home = () => { x(0); y(0); };
+  frame.addEventListener('pointermove', move, { passive: true }); frame.addEventListener('pointerleave', home);
+  return () => { frame.removeEventListener('pointermove', move); frame.removeEventListener('pointerleave', home); };
 }
