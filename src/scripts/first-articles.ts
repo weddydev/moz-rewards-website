@@ -24,7 +24,7 @@ A paper card costs very little and everybody understands it. There is nothing to
 
 ## What digital adds
 
-A digital card lives with the customer's phone number, so it is not lost with a wallet. Each visit has a date, so you can see who comes on which days. If customers have agreed to it, you can also send them an offer on a slow afternoon.
+A digital card lives in the customer's account, so it is not lost with a wallet. Each visit has a date, so you can see who comes on which days. If customers have agreed to it, you can also send them an offer on a slow afternoon.
 
 It asks more of you too. Somebody has to approve points, staff need a minute of training and there is a price to pay each month or once.
 

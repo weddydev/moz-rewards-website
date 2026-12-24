@@ -7,4 +7,4 @@ export const plans: [Plan, Plan] = [
   { name: 'Monthly', period: 'a month, cancel any time', price: {} },
   { name: 'Lifetime', period: 'once, no monthly fee', price: {} },
 ];
-export const included = ['NFC tag, poster and table tent', 'Gold Vault for every customer', 'Shop offers and happy hours', 'Requests your staff approve', 'Daily limits and staff roles', 'Private feedback after a visit', 'Stack the Gold, free to play'];
+export const included = ['NFC tag, poster and table tent', 'Gold Vault for every customer', 'Shop offers and happy hours', 'Requests your staff approve', 'Staff roles and limits', 'Private feedback after a visit', 'Stack the Gold, free to play'];

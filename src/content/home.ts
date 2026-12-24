@@ -20,7 +20,7 @@ export const steps = {
   title: 'How it works at the counter',
   list: [
     { label: 'Tap', title: 'Customer\ntaps', text: 'They hold their phone to the tag, or scan the code. Your shop page opens. No app needed.', color: '#e9e6fb', screen: 'shop' },
-    { label: 'Approve', title: 'Approve\nin one tap', text: 'The request appears on your screen with the amount. Your staff say yes, and the gold is theirs.', color: '#fbe3a6', screen: 'counter' },
+    { label: 'Approve', title: 'Approve\nin one tap', text: 'The request appears on your screen. Your staff enter the amount and say yes, and the gold is theirs.', color: '#fbe3a6', screen: 'counter' },
     { label: 'Return', title: 'They\ncome back', text: 'Gold builds up in their vault. They can see how close the next reward is, and so they return.', color: '#e0f4ea', screen: 'vault' },
   ],
 } as const;

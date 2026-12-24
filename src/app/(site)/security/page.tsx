@@ -23,13 +23,13 @@ export default function SecurityPage() {
           <Tag l={600} t={640} title="Every award approved" order={2} className="is-chip" phone={[6, 270]} /><Tag l={1180} t={700} title="Daily backups" order={3} className="is-chip" phone={[268, 304]} />
         </Opening>
         <GlassStack title={'Four layers,\neach with a job'} shape="nested-shell" tint="mint" cards={[
-          { title: 'Sign-in', text: 'A phone number and a one-time code. Shop owners add a second step.', art: <Shape name="ind-hotel" sizes="260px" /> },
+          { title: 'Sign-in', text: 'Google or a link sent by email, with no password. Owners and staff add a second step.', art: <Shape name="ind-hotel" sizes="260px" /> },
           { title: 'Approvals', text: 'No gold is added until a member of staff has looked and said yes.', art: <Shape name="tap-base" sizes="260px" /> },
-          { title: 'Limits', text: 'A ceiling for each day. Anything above it waits for the owner.', art: <Shape name="glass-panels" sizes="260px" /> },
+          { title: 'Limits', text: 'A ceiling for each member of staff. An award above it waits for the owner.', art: <Shape name="glass-panels" sizes="260px" /> },
           { title: 'Backups', text: 'A copy is made every day, so a bad afternoon does not become a lost year.', art: <Shape name="ingot-trio" sizes="260px" /> }]} />
         <Scramble />
         <Facts title={'Who controls\nwhich data'} text="In plain words. The privacy policy has the full version." head={['Data', 'Who decides how it is used', 'Who can see it']} rows={[
-          ['The customer’s phone number', 'Moz Rewards, to sign the customer in', 'The customer and Moz Rewards'], ['Purchases and gold at a shop', 'The shop', 'The customer and that shop'],
+          ['The customer’s email and mobile number', 'Moz Rewards, to run the account', 'The customer and Moz Rewards'], ['Purchases and gold at a shop', 'The shop', 'The customer and that shop'],
           ['Private feedback', 'The shop that received it', 'The shop’s owner and managers'], ['Agreement to receive offers', 'The customer, who can change it at any time', 'The customer and that shop']]} />
         <PageEnd title={'Asked by\ncareful people'} faq={pageFaq.security} />
       </main>

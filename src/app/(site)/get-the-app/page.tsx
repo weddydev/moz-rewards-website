@@ -24,7 +24,7 @@ export default function GetTheAppPage() {
   return (
     <>
       <main>
-        <Opening page={page} align="centre" top={124} background="linear-gradient(180deg, #eef8f3, #fff9ea 45%, #fbe3a6)" view={[270, 290, 900, 610]} pills={<><Button href={androidApp}>Get it for Android</Button><Button href="#iphone" kind="ink">Add it on iPhone</Button></>}>
+        <Opening page={page} align="centre" top={124} background="linear-gradient(180deg, #eef8f3, #fff9ea 45%, #fbe3a6)" view={[270, 290, 900, 610]} pills={<><Button href={androidApp}>Open it on Android</Button><Button href="#iphone" kind="ink">Add it on iPhone</Button></>}>
           <Prop name="archway" l={270} t={300} w={900} shadow="0 50px 40px rgb(94 60 4 / .25)" speed={0.95} />
           <At l={586} t={440} z={4}><Phone label="A full ingot: the reward is ready" width={268} height={570} radius={44}><VaultScreen title="Reward ready" levels={[100]} line="1,000 of 1,000 gold" sub="Show this at the counter" action="Claim it" eager /></Phone></At>
           <Tag l={180} t={560} w={250} title="Works without an app too" text="Opens in any phone browser" phone={false} /><Tag l={1010} t={620} w={250} title="Every shop, one vault" text="All your gold in one place" order={1} phone={false} />

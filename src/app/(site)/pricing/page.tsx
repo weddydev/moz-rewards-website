@@ -32,21 +32,21 @@ export default async function PricingPage() {
             </section>
             <At l={1326} t={124} w={116} h={116} z={2}><Bracket turn={90} className="is-in" /></At>
             <section className="plan is-life" style={{ left: u(972), top: u(150), width: u(396), height: u(600), zIndex: 3 }}>
-              <Shape name="bloom" sizes="560px" className="plan__bloom" />
+              <Shape name="bloom" sizes="(max-width: 899px) 100vw, 560px" className="plan__bloom" />
               <div className="glass"><h2>{life.name}</h2><Price prices={life.price} /><p className="plan__period">{life.period}</p><Call priced={Object.keys(life.price).length > 0} kind="gold" /><Included list={life.features} /></div>
             </section>
           </Opening>
           <Bento title={'The same product,\nwhichever way you pay'} text="Nothing held back for a bigger plan. Every shop gets all of it." tiles={[
-            { title: 'The counter kit', text: 'A poster, a table tent and an NFC tag, each linked to your own shop page.', span: 7, tint: 'honey', art: <Shape name="tap-base" sizes="600px" /> },
-            { title: 'Gold Vault', text: 'A glass ingot for every customer, filling with each approved visit.', span: 5, tall: true, tint: 'pearl', art: <Shape name="ingot-trio" sizes="500px" /> },
+            { title: 'The counter kit', text: 'A poster, a table tent and an NFC tag, each linked to your own shop page.', span: 7, tint: 'honey', art: <Shape name="tap-base" sizes="(max-width: 899px) 80vw, 600px" /> },
+            { title: 'Gold Vault', text: 'A glass ingot for every customer, filling with each approved visit.', span: 5, tall: true, tint: 'pearl', art: <Shape name="ingot-trio" sizes="(max-width: 899px) 80vw, 500px" /> },
             { title: 'Your say at the counter', text: 'Nothing is added until your staff press Approve.', span: 4, tint: 'lilac', art: <div className="glass piece"><b>Aisha Khan</b><span>£8.40 · just now</span><div className="btn btn-gold">Approve +80</div></div> },
             { title: 'Offers when you need them', text: 'Happy hours, Daily Drops and private offers.', span: 3, tint: 'mint', art: <Shape name="reward-box" sizes="300px" /> },
             { title: 'Feedback, kept fair', text: 'Every customer sees the same two choices, whatever rating they give.', span: 6, tint: 'blush', art: <div className="glass piece"><b>“Loved the new menu”</b><span>Sent privately to the shop</span></div> },
-            { title: 'Stack the Gold', text: 'A ten-second game for customers, free to play.', span: 6, tint: 'gold', art: <Shape name="balanced-bars" sizes="400px" /> },
+            { title: 'Stack the Gold', text: 'A quick game for customers, free to play.', span: 6, tint: 'gold', art: <Shape name="balanced-bars" sizes="(max-width: 899px) 80vw, 400px" /> },
           ]} />
           <section className="outside" id="outside">
             <div className="outside__panel">
-              <Shape name="pebble" sizes="560px" />
+              <Shape name="pebble" sizes="(max-width: 899px) 80vw, 560px" />
               <div className="outside__words"><h2 data-reveal="words"><Lines text={'Outside the\nfive regions?'} /></h2><p className="soft" data-reveal="lines">Tell us where you are. We will let you know what is possible for your shop.</p></div>
               <div className="glass"><RequestForm kind="region" button="Tell us where you are" thanks={{ title: 'Thank you', text: 'We have your details and will be in touch.' }} fields={[
                 { name: 'name', label: 'Your name', auto: 'name' }, { name: 'place', label: 'Town and country' }, { name: 'contact', label: 'Phone or email' }]} /></div>

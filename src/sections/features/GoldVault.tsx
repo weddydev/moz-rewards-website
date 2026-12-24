@@ -25,7 +25,7 @@ export function GoldVault() {
         { name: 'A small thank you', text: 'The shop’s first reward, early enough to notice' }, { name: 'Halfway', text: 'A pastry, a sample or an upgrade' },
         { name: 'Nearly there', text: 'The next visit starts to matter' }, { name: 'Full ingot', text: 'The main reward, claimed with a code' }]} />
       <Compare title={'Paper card,\nor Gold Vault'} left="Paper stamp card" right="Gold Vault" rows={[
-        { name: 'Where it lives', left: 'In a wallet, a coat or the wash', right: 'With the customer’s phone number' },
+        { name: 'Where it lives', left: 'In a wallet, a coat or the wash', right: 'In the customer’s own account' },
         { name: 'Who adds to it', left: 'Whoever holds the stamp', right: 'Your staff, one approval at a time' },
         { name: 'What it shows', left: 'Boxes to fill', right: 'Gold rising towards the next reward' },
         { name: 'If it is lost', left: 'The customer starts again', right: 'The gold is still in the vault' },
@@ -33,7 +33,7 @@ export function GoldVault() {
       <GlassStack title="More to look forward to" text="Three extras a shop can switch on." shape="nested-shell" tint="lilac" cards={[
         { title: 'Streaks', text: 'Visit again within the time you set and the streak continues.', art: <Shape name="balanced-bars" sizes="260px" /> },
         { title: 'Mystery rewards', text: 'A closed box now and then. You choose what can be inside.', art: <Shape name="reward-box" sizes="260px" /> },
-        { title: 'Tiers', text: 'Regulars move up a level, with better rewards at each one.', art: <Shape name="ingot-trio" sizes="260px" /> }]} />
+        { title: 'Tiers', text: 'Regulars move up a level, so they can see they belong.', art: <Shape name="ingot-trio" sizes="260px" /> }]} />
     </>
   );
 }
