@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     env_file: .env
     depends_on: { database: { condition: service_healthy } }
-    volumes: [media:/data/media]
+    volumes: [media:/data/media, pictures:/app/.next/cache/images]
     networks: [inside, proxy]
     deploy: { resources: { limits: { cpus: '1', memory: 1G } } }
     security_opt: ['no-new-privileges:true']
@@ -17,7 +17,8 @@ services:
     volumes: [database:/var/lib/postgresql/data]
     networks: [inside]
     healthcheck: { test: ['CMD-SHELL', 'pg_isready -U website'], interval: 10s, timeout: 3s, retries: 10 }
-volumes: { media: {}, database: {} }
+# pictures: finished picture sizes, kept between releases. A changed picture needs a new file name, or an empty volume
+volumes: { media: {}, database: {}, pictures: {} }
 networks:
   inside: {}
   # The network your reverse proxy already uses
