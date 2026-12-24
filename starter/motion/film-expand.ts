@@ -1,0 +1,29 @@
+import { gsap } from './setup';
+import { getTier } from './config';
+
+/** Launch film: starts as a small tilted screen and opens to full width while the section is sticky.
+ *  A silent preview plays while it is on screen; a click plays the real film in place, with sound.
+ *  Markup: section.film > .film__stage > [data-film-title] + [data-film-frame] (video[data-preview] + button[data-play]) */
+export function filmExpand(root: HTMLElement) {
+  const frame = root.querySelector<HTMLElement>('[data-film-frame]')!;
+  const title = root.querySelector<HTMLElement>('[data-film-title]')!;
+  const back = root.querySelector<HTMLElement>('[data-film-shape]');
+  const front = gsap.utils.toArray<HTMLElement>('[data-film-card]', root);
+  const preview = root.querySelector<HTMLVideoElement>('video[data-preview]');
+  const tier = getTier();
+  if (tier === 'still') return () => {};
+  const phone = innerWidth < 768;
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+  tl.fromTo(frame, { scale: phone ? 0.86 : 0.62, yPercent: phone ? 8 : 21, rotateX: phone ? 10 : 16, transformPerspective: 1500 }, { scale: 1, yPercent: 0, rotateX: 0, duration: 0.72 }, 0)
+    .to(title, { yPercent: -60, opacity: 0, duration: 0.3 }, 0.1)
+    .to({}, { duration: 0.28 }); // rests at full size before the page moves on
+  if (back) tl.fromTo(back, { yPercent: 0, rotate: 0 }, { yPercent: -34, rotate: 6, duration: 0.72 }, 0);
+  if (front.length) tl.fromTo(front, { y: 0 }, { y: (i) => (i % 2 ? 150 : 90), duration: 0.72 }, 0);
+  // The preview is fetched only when the section is near, and only on strong devices
+  const seen = new IntersectionObserver(([e]) => {
+    if (!preview || tier !== 'full' || root.dataset.playing) return;
+    if (e.isIntersecting) { if (!preview.src && preview.dataset.src) preview.src = preview.dataset.src; preview.play().catch(() => {}); } else preview.pause();
+  }, { rootMargin: '200px' });
+  seen.observe(root);
+  return () => { seen.disconnect(); tl.scrollTrigger?.kill(); tl.kill(); };
+}

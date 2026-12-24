@@ -1,0 +1,55 @@
+/* Nothing may be wider than the screen. On phones, sideways overflow makes the browser zoom out and every
+   sticky stage below stops sticking. "clip" (not "hidden") keeps position: sticky working. */
+html, body { overflow-x: clip; }
+.journey, .steps, .ending { overflow-x: clip; }
+
+/* ---------- Hero heading: CSS only, so it paints and counts for LCP before any JavaScript ---------- */
+@keyframes word-in { from { opacity: .12; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.hero-word { display: inline-block; animation: word-in .5s cubic-bezier(.25,.1,.25,1) both; animation-delay: calc(var(--i) * 100ms); }
+@keyframes rise { from { transform: translateY(46svh); } to { transform: none; } }
+.hero-phone { animation: rise 1.25s cubic-bezier(.16,.8,.24,1) both; }
+
+/* ---------- Phone journey ---------- */
+.journey { position: relative; }
+.journey__hero { position: relative; z-index: 1; height: 100svh; border-radius: 0 0 28px 28px; overflow: clip; }
+.journey__next { position: relative; z-index: 0; min-height: 100svh; }
+.journey__rail { position: absolute; inset: 0 0 auto; height: 200svh; z-index: 2; pointer-events: none; }
+.journey__sticky { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.journey__phone { position: absolute; left: 50%; top: 56.2%; translate: -50% 0; }
+
+/* ---------- Steps ---------- */
+.steps { position: relative; height: 340svh; }
+.steps__stage { position: sticky; top: 0; height: 100svh; overflow: clip; border-radius: 28px 28px 0 0; }
+
+/* ---------- Launch film: a small tilted screen that opens to full width (film-expand.ts) ---------- */
+.film { position: relative; height: 210svh; }
+.film__stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; place-items: center; }
+.film__frame { position: relative; width: min(1296px, 100vw - 2 * var(--gutter), (100svh - 120px) * 16 / 9); aspect-ratio: 16 / 9; border-radius: 34px; padding: 12px; }
+.film__screen { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: var(--color-honey, #fbe3a6); }
+.film__screen :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 767px) { .film { height: 160svh; } .film__frame { border-radius: 24px; padding: 8px; } .film__screen { border-radius: 17px; } }
+
+/* ---------- Closing panel over a waiting footer ----------
+   .ending wraps both and carries the footer colour, so no white shows beside the shrinking panel */
+.ending { position: relative; background: var(--color-champagne, #f7ebcb); }
+.closing { position: relative; z-index: 1; }
+.site-footer { position: sticky; bottom: 0; z-index: 0; }
+
+/* ---------- Split cards ---------- */
+.split { display: flex; gap: 20px; }
+.split > * { flex: 1 1 0; min-width: 0; transition: flex-grow .95s cubic-bezier(.25,.1,.25,1); }
+.split > :last-child { flex-grow: 2.05; }
+@media (hover: hover) { .split:has(> :first-child:hover) > :first-child { flex-grow: 2.05; } .split:has(> :first-child:hover) > :last-child { flex-grow: 1; } }
+
+/* ---------- Cursor pill: hidden until the script opens it ---------- */
+.cursor-pill { position: fixed; inset: 0 auto auto 0; z-index: 50; pointer-events: none; visibility: hidden; }
+
+/* ---------- Mid-range devices: same choreography, cheaper paint ---------- */
+[data-motion='lite'] .glass { backdrop-filter: none; background: rgb(255 253 246 / .9); }
+
+/* ---------- Reduced motion: everything visible, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-phone { animation: none; }
+  .steps, .film { height: auto; } .steps__stage, .film__stage { position: relative; height: auto; }
+  * { scroll-behavior: auto !important; }
+}

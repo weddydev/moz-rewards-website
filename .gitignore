@@ -1,0 +1,14 @@
+node_modules
+.next
+.film
+.look
+.shapes
+.env*
+!.env.example
+# another company's website, and the approved pictures: never in a public repository
+/reference/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+# installed skills: third-party files, reinstall from docs/12-TOOLS-AND-SKILLS.md
+/.claude/skills/

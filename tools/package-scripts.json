@@ -1,0 +1,11 @@
+{
+  "//": "Merge into package.json in phase 0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "film": "node tools/film.mjs --url http://localhost:3000 --scenes tools/scenes.json",
+    "look": "node tools/look.mjs --url http://localhost:3000",
+    "seo": "node tools/seo-check.mjs http://localhost:3000",
+    "vitals": "node tools/vitals.mjs http://localhost:3000"
+  },
+  "devDependencies": { "playwright": "^1.66", "sharp": "latest", "lighthouse": "^13", "chrome-launcher": "^1", "esbuild": "latest" }
+}
