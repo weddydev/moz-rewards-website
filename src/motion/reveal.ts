@@ -16,7 +16,7 @@ export function revealWords(el: HTMLElement) {
 /** Paragraph reveal: whole lines fade in, no movement. Starts when the heading is about half done. */
 export function revealLines(el: HTMLElement, delay = 0.45) {
   return SplitText.create(el, {
-    type: 'lines', aria: 'auto', autoSplit: true,
+    type: 'lines', aria: 'none' /* whole words stay whole, so the text reads normally */, autoSplit: true,
     onSplit: (s) => gsap.from(s.lines, {
       opacity: 0, duration: 0.6, delay, stagger: STAGGER.line,
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },

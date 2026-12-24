@@ -7,6 +7,7 @@ import { drawBrackets } from './draw';
 import { drift } from './drift';
 import { filmExpand } from './film-expand';
 import { phoneJourney } from './journey';
+import * as layouts from './layouts';
 import { live } from './live';
 import { parallax } from './parallax';
 import { pills } from './pills';
@@ -37,6 +38,16 @@ export function mountPage() {
     scene('.statement', scrubStatement);
     scene('.steps', steps);
     scene('[data-live-scene]', live);
+    scene('[data-melt]', layouts.melt);
+    scene('[data-close]', layouts.closeShells);
+    scene('[data-moments]', layouts.moments);
+    scene('[data-timeline]', layouts.timeline);
+    scene('[data-stack]', layouts.glassStack);
+    scene('[data-fill]', layouts.fill);
+    scene('[data-compare]', layouts.compare);
+    scene('[data-big]', layouts.bigNumber);
+    scene('[data-exploded]', layouts.exploded);
+    scene('[data-marquee]', layouts.marquee);
     scene('.closing', (el) => { ctaReveal(el); });
     if (full) { scene('[data-tilt]', tiltField); scene('[data-drift-area]', drift); stops.push(pills(all('[data-pill]'))); stops.push(buttonLight()); }
     parallax(all('[data-speed]'));

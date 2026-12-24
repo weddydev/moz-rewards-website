@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { GoldDrop } from '@/components/GoldDrop';
+import { Logo } from '@/components/Logo';
+import { Shape } from '@/components/Shape';
 import { urbanist } from '@/lib/font';
 import './globals.css';
 
@@ -11,11 +14,13 @@ export default function NotFound() {
   return (
     <html lang="en-GB" className={urbanist.variable}>
       <body>
-        <main className="px-(--gutter) py-24">
+        <main className="lost">
+          <Link href="/" aria-label="Moz Rewards, home" className="lost__logo"><Logo /></Link>
+          <GoldDrop><Shape name="drop" sizes="260px" eager /></GoldDrop>
           <h1>This page isn’t here</h1>
-          <p className="mt-5 text-ink-2">It may have moved. Try one of these instead.</p>
-          <ul className="mt-8 flex flex-wrap gap-6">
-            {links.map(([href, name]) => <li key={href}><Link href={href}>{name}</Link></li>)}
+          <p className="soft">It may have moved. One of these might help.</p>
+          <ul>
+            {links.map(([href, name]) => <li key={href}><Link href={href} className="btn btn-clear">{name}</Link></li>)}
           </ul>
         </main>
       </body>

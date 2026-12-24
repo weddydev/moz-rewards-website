@@ -1,0 +1,71 @@
+import type { Question } from './faq';
+
+/** Questions for single pages. The owner should check every answer before launch. */
+export const pageFaq = {
+  pricing: [
+    { q: 'What is included in each plan?', a: 'Both plans include the same product: the counter kit, Gold Vault, offers and happy hours, staff approvals, daily limits, private feedback and Stack the Gold. The difference is how you pay. Monthly is a regular payment that you can cancel. Lifetime is one payment with no monthly fee afterwards.' },
+    { q: 'Do my customers pay anything?', a: 'No, customers use Moz Rewards free. They can join, collect gold, claim rewards and play Stack the Gold without paying us anything. The shop pays for the service, and the rewards are whatever the shop chooses to offer, so you decide what a full ingot is worth.' },
+    { q: 'Why do prices change with the region?', a: 'Prices are set for each region and shown in its own currency, so you can see what you would pay without converting anything. Choose your region at the top of this page. If your region is not in the list, send us the short form and we will tell you what is possible.' },
+    { q: 'Can I see it before I pay?', a: 'Yes, book a demo first. We will show you what the customer sees, how a request arrives at the counter and what the dashboard looks like. You can ask about your own kind of shop, your staff and your opening hours, then decide in your own time.' },
+  ],
+  features: [
+    { q: 'What features does Moz Rewards include?', a: 'There are six parts: Gold Vault for collecting, NFC and QR for joining, offers and happy hours, fair customer feedback, a dashboard for the shop, and a small game called Stack the Gold. They work together from the start, so you do not have to connect them or buy them one at a time.' },
+    { q: 'Do I have to use everything?', a: 'No, begin with the tag and the vault, which are enough for customers to join and collect gold. Add an offer when you have a quiet hour to fill, or switch on the game when you feel like it. Parts you do not use stay out of sight for your customers.' },
+    { q: 'How long does it take to learn?', a: 'The part your staff use every day is one screen with two buttons, Approve and Reject. Most of the rest, such as offers and limits, is for the owner or a manager. We go through it with you when your shop is being set up, and the demo shows the same screens.' },
+    { q: 'Which feature should I look at first?', a: 'Start with Gold Vault if you use paper stamp cards today, because it shows what your customers will see. If quiet afternoons are the bigger problem, begin with offers. If you worry about mistakes or misuse at the till, the shop dashboard page explains approvals, limits and staff roles.' },
+  ],
+  security: [
+    { q: 'How do customers sign in?', a: 'Customers sign in with a phone number and a code that is sent to it. There is no password to forget or reuse. If a phone is lost, the gold is still linked to the number, so the customer can sign in on another phone once the number itself is working again.' },
+    { q: 'Can a member of staff add gold for a friend?', a: 'Every award has to be requested and approved, and each member of staff has their own sign-in, so the dashboard shows who approved what. Owners can also set a daily limit and an amount that needs their approval. These steps do not replace trust, but they make misuse easy to see.' },
+    { q: 'Do you sell customer data?', a: 'We do not sell customer data. A shop sees the customers who joined it and what they did there, and nothing about other shops. The table on this page shows who decides how each kind of data is used. Our privacy policy will set this out in full once it has been reviewed.' },
+    { q: 'What happens if I stop using Moz Rewards?', a: 'Tell us and we will close your shop’s page, so new requests can no longer be made. Before you go, let customers know so they can use the rewards they have earned. How long records are kept afterwards will be explained in the privacy policy, which is being reviewed.' },
+  ],
+  app: [
+    { q: 'Is there an iPhone app in the App Store?', a: 'No, on iPhone Moz Rewards is a web app. You open it in Safari and add it to your home screen in three steps, shown on this page. After that it opens from its own icon like your other apps, and your gold is the same as it is in the browser.' },
+    { q: 'Do I need the app to collect gold?', a: 'No, a tap on the shop’s tag or a scan of its code opens everything in your browser. The app is a shortcut to your vault. It is useful if you collect in several shops and want to see your ingots without waiting until you are at a counter.' },
+    { q: 'What does the app cost?', a: 'It is free, and so is collecting gold and claiming rewards. Shops pay for Moz Rewards, so there is nothing to buy in the app and no paid version to upgrade to. Your phone company may charge for mobile data in the usual way if you are not on wifi.' },
+    { q: 'What if I change my phone?', a: 'Sign in on the new phone with the same number and your gold will be there. It is kept with your number and not on the handset. If your number is changing as well, contact us before you lose the old one, so we can explain how to move your vault.' },
+  ],
+  how: [
+    { q: 'How does a digital loyalty programme work?', a: 'A digital loyalty programme records visits on a phone in place of a paper card. With Moz Rewards the customer taps a tag or scans a code, asks for points after paying, and your staff approve the request. Gold builds up with each approval until a reward is ready to claim.' },
+    { q: 'How long does a tap take?', a: 'A regular customer taps the tag, enters what they spent and asks for points, and your staff approve it on their own screen. The first visit has two more steps, because the customer enters a phone number and the code that is sent to them. After that they are signed in.' },
+    { q: 'What do my staff have to do?', a: 'Staff look at the request, check that the amount is right and press Approve. If something is wrong they press Reject. They can do it from a phone or tablet at the counter. Owners can set daily limits, so larger amounts wait for someone with permission to look at them.' },
+    { q: 'What happens after a reward is claimed?', a: 'The customer shows a short code at the counter, a member of staff checks it, and the reward is marked as used. A new ingot then begins in the customer’s vault, so the next visit already counts towards the next reward. That is why we call it a loop.' },
+  ],
+  'gold-vault': [
+    { q: 'Is Gold Vault a digital stamp card?', a: 'It does the same job as a stamp card in a different way. Instead of filling boxes on paper, the customer watches a glass ingot fill with gold after each approved purchase. Rewards can open on the way as well as at the end, and nothing is lost if a card goes missing.' },
+    { q: 'Who decides what a full ingot is worth?', a: 'The shop does. You choose how much gold a purchase adds, how much fills an ingot and which rewards open along the way. You can make the first reward easy to reach and the last one worth waiting for, then change it later if your prices or your menu change.' },
+    { q: 'Can a customer have gold in more than one shop?', a: 'Yes, one vault can hold ingots from every shop the customer has joined. Each shop has its own ingot and its own rewards, so gold from the café stays with the café. The customer opens one vault and sees them side by side, with the closest reward easy to find.' },
+    { q: 'What happens to the gold after a reward?', a: 'When a full ingot is claimed, staff check the code and the reward is marked as used. A new ingot starts in the vault straight away. The customer sees which number they are on, such as ingot three of five, if the shop has set several to collect.' },
+  ],
+  'qr-nfc': [
+    { q: 'Do all phones work with the NFC tag?', a: 'Many phones made in the last few years can read an NFC tag. Some need NFC to be switched on in the settings first. For any phone that cannot, there is a QR code beside the tag that opens the same page through the camera, so nobody is left out.' },
+    { q: 'Does the customer need an app to scan?', a: 'No, the tag and the code both open a normal web page. The customer enters a phone number and the code we send, and that is enough to join. An app is there for people who want one, but the vault works in the browser on any modern phone.' },
+    { q: 'What if the tag is lost or damaged?', a: 'Use the QR code while you wait for another tag, because both open the same page. The gold is not stored on the tag, so nothing is lost with it. Tell us through the contact page and we will help you replace it and link the new one to your shop.' },
+    { q: 'Can somebody tap from outside the shop?', a: 'A tap or a scan only opens your page. It does not add any gold by itself. Every request waits for a member of your staff, who can see the amount and the customer’s name, so someone who has not bought anything can simply be rejected at the counter.' },
+  ],
+  offers: [
+    { q: 'What is a happy hour in a loyalty programme?', a: 'A happy hour gives customers extra gold for purchases made during hours you choose, for example double gold on Tuesday afternoons. Your prices stay the same. It is a way to give people a reason to come at a quieter time without marking anything down on the menu.' },
+    { q: 'What is a Daily Drop?', a: 'A Daily Drop is an offer for one day, in a number you decide, such as a free pastry with any coffee for the first twenty people. Customers can see how many are left. When they are gone the offer closes by itself, so you are never caught giving away more than you planned.' },
+    { q: 'Who receives a private offer?', a: 'Only the customers you choose, and only if they have agreed to hear from you. You might send one to people with a birthday this week, or to regulars who have not visited for a while. Everybody else sees your public offers and nothing about the private one.' },
+    { q: 'Can I stop an offer early?', a: 'Yes, you can end an offer from the dashboard at any time, and it disappears from your page. Offers that customers have already claimed should still be honoured, so it is worth setting a sensible number at the start. You can save an offer as a draft and use it again later.' },
+  ],
+  reviews: [
+    { q: 'Do customers get gold for leaving a review?', a: 'No, gold is never given for a review, whether it is public or private. Gold is for purchases that your staff approve. Keeping the two apart means that people write what they think and nobody has been paid for an opinion. This applies to every shop that uses Moz Rewards.' },
+    { q: 'Do unhappy customers see different choices?', a: 'No, everyone sees the same two choices, whatever rating they give. They can post on Google or send their thoughts to the shop privately. The buttons have the same size, the same look and the same order each time. A shop cannot switch one of them off for low ratings.' },
+    { q: 'Can I reply to private feedback?', a: 'You can read private feedback in your dashboard with the rating and the date. If the customer has agreed to be contacted you can follow it up with them. Private feedback is there to help you put something right, and it does not stop anyone from posting publicly as well.' },
+    { q: 'Can I edit or remove a review?', a: 'No, you cannot edit what a customer writes, and neither can we. Reviews on Google belong to Google and follow its rules, so any report about one is made there. Private feedback stays in your dashboard as it was written, with nothing added and nothing taken away.' },
+  ],
+  'shop-dashboard': [
+    { q: 'What do I need to run the dashboard?', a: 'You need a phone, tablet or computer with a modern browser and an internet connection. There is no till to replace and no extra machine to buy. Many shops keep it open on a tablet by the counter, while the owner looks at the same dashboard from a phone somewhere else.' },
+    { q: 'Can I limit what my staff approve?', a: 'Yes, you can set how much gold may be approved in a day and the amount above which an owner has to look first. Staff see their requests as usual. Anything over the limit waits, with a note that says why, until someone with permission approves or rejects it.' },
+    { q: 'Can more than one person use it?', a: 'Yes, each person has their own sign-in. There are three roles: owner, manager and staff. Staff approve requests, managers can also run offers and read feedback, and owners control limits and people. When somebody leaves, you remove their access without having to change anything for the rest.' },
+    { q: 'What can I see about my customers?', a: 'You can see when they visit your shop, the gold they have collected with you and the rewards they have claimed. You see only your own shop’s side. What the same customer does in other shops stays between them and those shops, and does not appear in your dashboard.' },
+  ],
+  'stack-the-gold': [
+    { q: 'What is Stack the Gold?', a: 'It is a short stacking game inside Moz Rewards. A gold bar slides across, you tap to drop it, and whatever hangs over the edge is cut off. You have ten seconds to build the tallest tower you can. You can try the same idea on this page, with no account.' },
+    { q: 'Does it cost anything to play?', a: 'No, it is free for customers and there is nothing to buy inside the game. There are no prizes and no stakes. It is meant for the minute between ordering and collecting, when somebody is standing at your counter with a phone already in their hand and nothing to do.' },
+    { q: 'Can players win gold?', a: 'Only if the shop decides to add a small bonus for playing. It is switched off unless you turn it on, and you set the amount. The bonus is for taking part, not for the score, so the leaderboard stays a bit of fun and nobody has to be good at it.' },
+    { q: 'Who sees the leaderboard?', a: 'Other people who play in the same shop can see the top scores, with first names only. The board is there to raise a smile at the counter. A customer who would prefer not to appear on it can play without joining the board, and their own best score is still kept.' },
+  ],
+} satisfies Record<string, Question[]>;

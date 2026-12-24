@@ -24,6 +24,9 @@ export const regions = [
   { code: 'in', name: 'India', currency: '₹ INR', symbol: '₹' },
 ] as const;
 
+/** The Play Store address goes here when the owner supplies it. Until then the button opens the web app, which works on Android too. */
+export const androidApp: string = getStarted.href;
+
 /** Which menu item is lit for an address. Home lights Product, as in the approved picture. */
 export function activeItem(path: string) {
   if (path.startsWith('/for/')) return 'Solutions';

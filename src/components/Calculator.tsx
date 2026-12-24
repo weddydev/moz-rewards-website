@@ -7,7 +7,7 @@ import { Shape } from './Shape';
 type Start = { customers?: number; spend?: number; days?: number; share?: number };
 
 /** The visitor's own arithmetic: customers × days × share × spend. It never claims a result. */
-export function Calculator({ symbol = '£', start = {}, title = calculator.title }: { symbol?: string; start?: Start; title?: string }) {
+export function Calculator({ symbol = '£', start = {}, title = calculator.title, range = [1, 100, 1] }: { symbol?: string; start?: Start; title?: string; /** Lowest, highest and step of the average spend */ range?: [number, number, number] }) {
   const [v, set] = useState({ customers: 60, spend: 8, days: 26, share: 5, ...start });
   const id = useId(), shown = useRef<HTMLOutputElement>(null), last = useRef<number | null>(null);
   const total = Math.round(v.customers * v.days * (v.share / 100) * v.spend);
@@ -25,10 +25,10 @@ export function Calculator({ symbol = '£', start = {}, title = calculator.title
   });
 
   const sliders = [
-    { key: 'customers', name: 'Customers a day', min: 10, max: 500, show: String(v.customers) },
-    { key: 'spend', name: 'Average spend', min: 1, max: 100, show: money(v.spend) },
-    { key: 'days', name: 'Days open a month', min: 10, max: 31, show: String(v.days) },
-    { key: 'share', name: 'Visits that lead to one more', min: 0, max: 30, show: `${v.share}%` },
+    { key: 'customers', name: 'Customers a day', min: 10, max: 500, step: 1, show: String(v.customers) },
+    { key: 'spend', name: 'Average spend', min: range[0], max: range[1], step: range[2], show: money(v.spend) },
+    { key: 'days', name: 'Days open a month', min: 10, max: 31, step: 1, show: String(v.days) },
+    { key: 'share', name: 'Visits that lead to one more', min: 0, max: 30, step: 1, show: `${v.share}%` },
   ] as const;
 
   return (
@@ -45,7 +45,7 @@ export function Calculator({ symbol = '£', start = {}, title = calculator.title
               <label htmlFor={id + s.key}>{s.name}<span>{s.show}</span></label>
               <div className="calc__track" style={{ '--at': at } as React.CSSProperties}>
                 <i aria-hidden /><span className="btn btn-ink" aria-hidden>‹ ›</span>
-                <input id={id + s.key} type="range" min={s.min} max={s.max} value={v[s.key]} aria-valuetext={s.show} onChange={(e) => set({ ...v, [s.key]: Number(e.target.value) })} />
+                <input id={id + s.key} type="range" min={s.min} max={s.max} step={s.step} value={v[s.key]} aria-valuetext={s.show} onChange={(e) => set({ ...v, [s.key]: Number(e.target.value) })} />
               </div>
             </div>
           );

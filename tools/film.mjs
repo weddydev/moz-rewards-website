@@ -52,7 +52,7 @@ for (const s of scenes) {
     if (a.wait) await page.waitForTimeout(a.wait);
     if (a.toSelector) await page.evaluate(([q, off]) => { const y = document.querySelector(q).getBoundingClientRect().top + scrollY + off * innerHeight; scrollTo({ top: y, behavior: 'instant' }); }, [a.toSelector, a.offset ?? 0]);
     if (a.start) setMark();
-    if (a.wheel) { const n = Math.max(1, Math.round((a.over ?? 400) / 16)); for (let i = 0; i < n; i++) { await page.mouse.wheel(0, a.wheel / n); await page.waitForTimeout(16); } }
+    if (a.wheel) { const n = Math.max(1, Math.round((a.over ?? 400) / 16)); /* paced by the clock: waiting for each step to be answered would stretch a 1.3 s scroll to 6 s */ const t0 = Date.now(), sent = []; for (let i = 0; i < n; i++) { sent.push(page.mouse.wheel(0, a.wheel / n).catch(() => {})); const rest = t0 + (i + 1) * 16 - Date.now(); if (rest > 0) await new Promise((r) => setTimeout(r, rest)); } await Promise.all(sent); }
     if (a.move) await page.mouse.move(a.move[0], a.move[1], { steps: a.steps ?? 20 });
     if (a.hover) await page.hover(a.hover);
     if (a.click) await page.click(a.click);

@@ -6,7 +6,7 @@ import { getTier } from './config';
  *  window is exactly the approved picture. */
 export function bloom(root: HTMLElement) {
   const [back, mid, front] = gsap.utils.toArray<HTMLElement>('[data-bloom]', root);
-  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } });
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root.matches('[data-turn]') ? (root.closest('section') ?? root) : root, start: 'top bottom', end: 'bottom top', scrub: true } });
   tl.fromTo(back, { rotation: -15, scale: 0.93 }, { rotation: 15, scale: 1.07 }, 0)
     .fromTo(mid, { rotation: 10 }, { rotation: -10 }, 0)
     .fromTo(front, { rotation: -7, scale: 1.03 }, { rotation: 7, scale: 0.97 }, 0);

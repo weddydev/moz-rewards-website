@@ -23,7 +23,7 @@ export function Split() {
         </Link>
         <Link href={customer.href} className="split__card is-customer" data-card="2" data-pill={customer.pill}>
           <div className="split__art" aria-hidden>
-            <Shape name="ribbon" sizes="660px" className="split__ribbon" />
+            <Shape name="ribbon" sizes="(max-width: 899px) 400px, 660px" className="split__ribbon" />
             <Phone label="Gold added" {...phone} className="split__phone is-a"><VaultScreen title="+80 gold" line="720 of 1,000 gold" sub="1 more visit to your reward" action="Request points" /></Phone>
             <Phone label="Reward ready" {...phone} className="split__phone is-b"><VaultScreen title="Reward ready" levels={[100]} line="1,000 of 1,000" sub="Free coffee & cake" action="Claim it" /></Phone>
           </div>

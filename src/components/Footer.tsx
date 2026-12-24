@@ -35,7 +35,7 @@ export function Footer() {
       </ul>
       <div className="site-footer__mark" aria-hidden data-wordmark>{mark.map(([c, k], i) => <span key={i} style={{ marginRight: `${(k - 0.06).toFixed(4)}em` }}>{c}</span>)}</div>
       <div className="site-footer__strip glass">
-        <span>© 2027 Moz Rewards</span>
+        <span>© {new Date().getFullYear()} Moz Rewards</span>
         <ul><li><Link href="/legal/privacy">Privacy</Link></li><li><Link href="/legal/terms">Terms</Link></li><li><Link href="/legal/cookies">Cookies</Link></li><li><a href={help.href}>{help.name}</a></li></ul>
         {social.length > 0 ? <ul>{social.map((s) => <li key={s.href}><a href={s.href} rel="me noopener">{s.name}</a></li>)}</ul> : <Link href="/get-the-app">Get the app</Link>}
       </div>

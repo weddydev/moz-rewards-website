@@ -5,6 +5,7 @@
 @import '../styles/parts.css';
 @import '../styles/home.css';
 @import '../styles/sections.css';
+@import '../styles/pages.css';
 
 @layer base {
   body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--fs-body); font-weight: 450; line-height: 1.45; -webkit-font-smoothing: antialiased; }
