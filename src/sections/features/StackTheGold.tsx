@@ -13,7 +13,7 @@ export function StackTheGold() {
         <Tag l={1110} t={560} w={250} z={5} order={1} className="is-table" phone={[250, 250]}><ol><li>1 &nbsp; Maya &nbsp; 14</li><li>2 &nbsp; Sam &nbsp; 11</li><li>3 &nbsp; You &nbsp; 9</li></ol></Tag>
       </Opening>
       <StackGame />
-      <BigNumber line="10 seconds" text="About as long as it takes to pour a coffee. One thumb, one tower, and a reason to look up from the queue." shape="drop" size={0.62} tint="mint" />
+      <BigNumber line="10 seconds" text="About as long as it takes to pour a coffee. One thumb, one tower, and a reason to look up from the queue." shape="drop" size={0.62} cut={60} tint="mint" />
       <section className="one-card"><div className="one-card__stage is-honey"><div className="glass">
         <h2>Free, and just for fun</h2><p>Stack the Gold costs nothing to play and has no prizes. A shop can choose to add a small gold bonus for playing. If it does not, the score is only a score.</p>
       </div></div></section>

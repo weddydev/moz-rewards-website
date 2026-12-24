@@ -7,6 +7,7 @@ import { drawBrackets } from './draw';
 import { drift } from './drift';
 import { filmExpand } from './film-expand';
 import { phoneJourney } from './journey';
+import { latest } from './latest';
 import * as layouts from './layouts';
 import { live } from './live';
 import { parallax } from './parallax';
@@ -38,6 +39,7 @@ export function mountPage() {
     scene('.statement', scrubStatement);
     scene('.steps', steps);
     scene('[data-live-scene]', live);
+    scene('[data-latest]', latest);
     scene('[data-melt]', layouts.melt);
     scene('[data-close]', layouts.closeShells);
     scene('[data-moments]', layouts.moments);
@@ -51,7 +53,7 @@ export function mountPage() {
     scene('.closing', (el) => { ctaReveal(el); });
     if (full) { scene('[data-tilt]', tiltField); scene('[data-drift-area]', drift); stops.push(pills(all('[data-pill]'))); stops.push(buttonLight()); }
     parallax(all('[data-speed]'));
-    drawBrackets(all('[data-draw]').filter((el) => !el.closest('[data-journey-phone], .faq__row')) as unknown as SVGPathElement[]);
+    drawBrackets(all('[data-draw]').filter((el) => !el.closest('[data-journey-phone], .faq__row, .latest')) as unknown as SVGPathElement[]);
     scene('[data-wordmark]', wordmark);
 
     // Nothing already on screen is ever hidden, so only elements further down get an entrance

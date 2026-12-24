@@ -11,7 +11,7 @@ export function Closing({ title, text }: { title: string; text: string }) {
       <section className="closing" data-scene="closing">
         <Shape name="closing-wave" sizes="(max-width: 899px) 1100px, 122vw" className="closing__wave" data-speed={0.9} />
         <div className="closing__card glass">
-          <h2 data-reveal="words">{title.split('\n').map((l, i) => <Fragment key={l}>{i > 0 && <br />}{l}</Fragment>)}</h2>
+          <h2 data-reveal="words">{title.split('\n').map((l, i) => <Fragment key={l}>{i > 0 && <>{' '}<br /></>}{l}</Fragment>)}</h2>
           <p data-reveal="lines">{text}</p>
           <div className="closing__pills"><Button href={bookDemo.href}>{bookDemo.name}</Button><Button href={getStarted.href} kind="ink">{getStarted.name}</Button></div>
         </div>

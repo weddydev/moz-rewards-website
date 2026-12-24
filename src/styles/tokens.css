@@ -14,7 +14,7 @@
   --color-ink-3: #756b5a;       /* captions, smallest allowed grey */
   --color-lilac: #e9e6fb;       /* pearl sheen 1: stages, chips, brackets */
   --color-mint: #e0f4ea;        /* pearl sheen 2 */
-  --font-sans: var(--font-urbanist), 'Urbanist Fallback', system-ui, sans-serif;
+  --font-sans: 'Urbanist Signs', var(--font-urbanist), 'Urbanist Fallback', system-ui, sans-serif;
   --radius-card: 22px; --radius-panel: 28px; --radius-pill: 999px;
   --shadow-soft: 0 18px 44px rgb(94 60 4 / .07);
   --shadow-float: 0 14px 34px rgb(94 60 4 / .12);

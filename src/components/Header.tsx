@@ -10,7 +10,7 @@ export function Header() {
   return (
     <>
       <header className="site-header">
-        <Link href="/" aria-label="Moz Rewards, home"><Logo /></Link>
+        <Link href="/" prefetch={false} aria-label="Moz Rewards, home"><Logo /></Link>
         <MenuPill />
         <div className="site-header__end">
           <a href={logIn.href}>{logIn.name}</a>

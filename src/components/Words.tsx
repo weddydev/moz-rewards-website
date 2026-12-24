@@ -6,7 +6,7 @@ export function Words({ text, className, attr, from = 0 }: { text: string; class
   let i = from;
   return text.split('\n').map((line, l) => (
     <Fragment key={l}>
-      {l > 0 && <br />}
+      {l > 0 && <>{' '}<br /></>}
       {line.split(' ').map((w, k) => (
         <Fragment key={k}>
           {k > 0 && ' '}

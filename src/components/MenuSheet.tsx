@@ -14,7 +14,7 @@ export function MenuSheet() {
     <>
       <button type="button" className="btn btn-clear menu-button" popoverTarget="menu" aria-label="Open menu"><i aria-hidden /></button>
       <div ref={sheet} id="menu" popover="auto" className="menu-sheet" aria-label="Menu" role="dialog">
-        <div className="menu-sheet__top"><Link href="/" onClick={close}><Logo /></Link><button type="button" className="btn btn-clear btn-sm" popoverTarget="menu" popoverTargetAction="hide">Close</button></div>
+        <div className="menu-sheet__top"><Link href="/" prefetch={false} onClick={close}><Logo /></Link><button type="button" className="btn btn-clear btn-sm" popoverTarget="menu" popoverTargetAction="hide">Close</button></div>
         <ul className="menu-sheet__main">{main.map((l, i) => <li key={l.href} style={{ transitionDelay: `${i * 0.1}s` }}><Link href={l.href} onClick={close}>{l.name}</Link></li>)}</ul>
         <div className="menu-sheet__more">
           {[{ name: 'Features', links: productLinks.slice(1, 7) }, { name: 'Solutions', links: solutionLinks }].map((g) => (

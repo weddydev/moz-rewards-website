@@ -22,7 +22,7 @@ export function ReturnBar() {
   }, []);
   return (
     <div ref={bar} className="return-bar" inert>
-      <Link href="/" aria-label="Moz Rewards, home"><Logo /></Link>
+      <Link href="/" prefetch={false} aria-label="Moz Rewards, home"><Logo /></Link>
       <button type="button" popoverTarget="menu">Menu</button>
       <Link href={bookDemo.href} className="btn btn-gold btn-sm">{bookDemo.name}</Link>
     </div>

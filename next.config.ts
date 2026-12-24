@@ -9,7 +9,7 @@ const config: NextConfig = {
   experimental: { globalNotFound: true },
   // Files the server reads by name, which the build cannot see for itself
   outputFileTracingIncludes: { '/share/[...path]': ['./src/assets/*'] },
-  images: { formats: ['image/avif', 'image/webp'], qualities: [75, 85], minimumCacheTTL: 31536000 },
+  images: { formats: ['image/avif', 'image/webp'], qualities: [60, 75, 85], minimumCacheTTL: 31536000 },
   async headers() {
     return [
       {

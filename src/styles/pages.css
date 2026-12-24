@@ -140,7 +140,7 @@
 .big__shape { position: absolute; width: calc(min(46vw, 62svh) * var(--size, 1)); } .big__shape img { width: 100%; height: auto; filter: drop-shadow(0 40px 36px rgb(94 60 4 / .25)); }
 .big__shape.is-front { z-index: 3; clip-path: inset(calc(var(--cut, 50) * 1%) -20% -20% -20%); } .big__shape.is-front img { filter: none; }
 .big__stage > p { position: relative; z-index: 4; max-width: 30em; font-size: 20px; line-height: 1.45; margin-top: min(9vw, 90px); }
-@media (max-width: 899px) { .big__stage { min-height: 82svh; padding: 80px 20px; } .big h2 { font-size: clamp(60px, 19vw, 120px); } .big__shape { width: 84vw; } .big__stage > p { font-size: 17px; margin-top: 18vw; } }
+@media (max-width: 899px) { .big__stage { min-height: 82svh; padding: 80px 20px; } .big h2 { font-size: clamp(60px, 19vw, 120px); } .big__shape { width: calc(84vw * var(--size, 1)); } .big__stage > p { font-size: 17px; margin-top: 18vw; } }
 
 /* ---------- PHOTO WALL ---------- */
 .wall { height: 190svh; min-height: 1250px; overflow: clip; }
@@ -195,7 +195,7 @@
 .exploded__label h3 { font-size: 22px; font-weight: 620; letter-spacing: -.02em; line-height: 1.25; } .exploded__label p { color: var(--color-ink-2); font-size: 15.5px; line-height: 1.4; margin-top: 4px; }
 [data-live] .exploded__label { opacity: .15; transition: opacity .5s var(--ease-house); } [data-live] .exploded__label > i { transform: scaleX(0); transition: transform .6s var(--ease-house); } [data-live] .exploded__label[data-on] { opacity: 1; } [data-live] .exploded__label[data-on] > i { transform: none; }
 .layer { padding: 24px; background: linear-gradient(150deg, #fff, #fffdf7); box-shadow: inset 0 0 0 1px #fff; font-size: 15px; display: flex; flex-direction: column; gap: 10px; } .layer.is-tinted { background: linear-gradient(150deg, var(--a), var(--b)); }
-.layer > b { font-size: 20px; font-weight: 620; } .layer .piece__row { padding: 10px 0; } .layer > div span { color: var(--color-ink-2); }
+.layer > b { font-size: 20px; font-weight: 620; } .layer .piece__row { padding: 10px 0; } .layer .piece__row span { margin-left: 8px; } .layer > div span { color: var(--color-ink-2); }
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   .exploded { height: auto; } .exploded__stage { position: relative; height: auto; min-height: 0; padding: 72px 0; } .exploded__space { position: static; translate: none; width: auto !important; aspect-ratio: auto !important; padding: 0 20px; margin-top: 32px; display: grid; gap: 32px; }
   .exploded__space > li { position: relative; inset: auto; } .exploded__tilt { position: relative; inset: auto; transform: none; } .exploded__layer { position: relative; inset: auto; min-height: 210px; display: grid; } .exploded__label { position: static; width: auto; padding: 18px 4px 0; } .exploded__label > i { display: none; }

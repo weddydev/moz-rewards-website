@@ -4,7 +4,7 @@ import { slugify } from '@/lib/slug';
 import { isEditor, isTeam, ownDraftOrEditor, publishedOrTeam, role } from './access';
 import { afterChange, afterDelete } from './changed';
 
-const paths = (doc: Record<string, unknown>) => ['/blog', `/blog/${doc.slug}`, '/sitemap.xml'];
+const paths = (doc: Record<string, unknown>) => ['/', '/blog', `/blog/${doc.slug}`, '/sitemap.xml'];
 const grounds = ['honey', 'lilac', 'mint', 'blush', 'gold', 'pearl'], coverShapes = ['balanced-bars', 'ind-retail', 'pebble', 'ind-cafe', 'ind-restaurant', 'ind-beauty', 'ind-hotel', 'disc-spiral', 'archway', 'reward-box', 'ingot-trio', 'ribbon', 'tap-base'];
 const options = (list: string[]) => list.map((value) => ({ value, label: value.replace('ind-', '').replaceAll('-', ' ') }));
 
