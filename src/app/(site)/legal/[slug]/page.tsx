@@ -15,7 +15,7 @@ const contents: Record<string, string[]> = {
 };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => childSlugs('/legal').map((slug) => ({ slug }));
+export const generateStaticParams = () => childSlugs('/legal').filter((slug) => slug in contents).map((slug) => ({ slug }));
 
 export async function generateMetadata({ params }: Props) {
   const page = findChild('/legal', (await params).slug);

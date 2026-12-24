@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Bates Solicitors, 43 Essex St, Temple, London WC2R 3JF.}}
+{{Original text|1=Samuel Zeller 2015-05-10}}
+|date=2015-05-10
+|source=https://unsplash.com/photos/WaOku7Biz2k
+{{Wayback|title=Image|url=https%3A//images.unsplash.com/photo-1431277366844-244b1451984d|date=20170510214929}}
+{{Wayback|title=Gallery|url=https%3A//unsplash.com/photos/WaOku7Biz2k|date=20170504000157}}
+|author=Samuel Zeller [https://unsplash.com/@samuelzeller samuelzeller]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=Unsplash title|value=Old-fashioned storefront}}
+  {{information field|name=Unsplash description|value=An old-fashioned storefront in a brick facade}}
+  {{information field|name=<abbr title='Tags in Unsplash'>Categories</abbr>|value=Buildings}}
+  {{information field|name=EXIF|value=exposure_time: 1/120 · make: FujiFilm · iso: 400 · focal_length: 23 · aperture: 2.8 · model: FinePix X100}}
+}}{{Location|51.512789|-0.112972}}{{Location estimated}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+
+[[Category:Images uploaded by Fæ]]
+[[Category:Doors and windows in the United Kingdom]]
+[[Category:Solicitors offices in England]]
+[[Category:Essex Street, London WC2]]
+[[Category:Office buildings in the City of Westminster]]
+{{LicenseReview|site=https://unsplash.com/photos/WaOku7Biz2k|user=HurricaneZeta|date=2026-04-03}}

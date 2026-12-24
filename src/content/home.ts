@@ -57,11 +57,11 @@ export const industries = {
 } as const;
 
 export const regionCards = {
-  title: 'At home on your high street,\nwherever that is', text: 'Prices in your own currency, in the five regions where Moz Rewards is available today.',
+  title: 'At home on your high street,\nwherever that is', text: 'Prices in your own currency. We start in the United Kingdom, and four more regions are coming soon.',
   /** Greetings must be checked by a native speaker before launch */
   cards: [
-    { code: 'gb', shape: 'archway', hello: 'Hello' }, { code: 'pk', shape: 'ribbon', hello: 'السلام علیکم' }, { code: 'sa', shape: 'drop', hello: 'مرحبًا' },
-    { code: 'tr', shape: 'ripple-rings', hello: 'Merhaba' }, { code: 'in', shape: 'disc-spiral', hello: 'नमस्ते' },
+    { code: 'gb', soon: false, alt: 'An old brick shopfront in London', hello: 'Hello' }, { code: 'pk', soon: true, alt: 'Quaid-e-Azam House in Karachi, with its fountain', hello: 'السلام علیکم' }, { code: 'sa', soon: true, alt: 'Naseef House in the old town of Jeddah', hello: 'مرحبًا' },
+    { code: 'tr', soon: true, alt: 'Old wooden houses in Kuzguncuk, Istanbul', hello: 'Merhaba' }, { code: 'in', soon: true, alt: 'A lake pavilion at Jal Mahal, Jaipur', hello: 'नमस्ते' },
   ],
 } as const;
 

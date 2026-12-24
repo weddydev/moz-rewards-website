@@ -10,7 +10,7 @@ export const pageFaq = {
   ],
   features: [
     { q: 'What features does Moz Rewards include?', a: 'There are six parts: Gold Vault for collecting, NFC and QR for joining, offers and happy hours, fair customer feedback, a dashboard for the shop, and a small game called Stack the Gold. They work together from the start, so you do not have to connect them or buy them one at a time.' },
-    { q: 'Do I have to use everything?', a: 'No, begin with the tag and the vault, which are enough for customers to join and collect gold. Add an offer when you have a quiet hour to fill, or switch on the game when you feel like it. Parts you do not use stay out of sight for your customers.' },
+    { q: 'Do I have to use everything?', a: 'No, begin with the tag and the vault, which are enough for customers to join and collect gold. Add an offer when you have a quiet day to fill, or switch on the game when you feel like it. Parts you do not use stay out of sight for your customers.' },
     { q: 'How long does it take to learn?', a: 'The part your staff use every day is one screen with two buttons, Approve and Reject. Most of the rest, such as offers and limits, is for the owner or a manager. We go through it with you when your shop is being set up, and the demo shows the same screens.' },
     { q: 'Which feature should I look at first?', a: 'Start with Gold Vault if you use paper stamp cards today, because it shows what your customers will see. If quiet afternoons are the bigger problem, begin with offers. If you worry about mistakes or misuse at the till, the shop dashboard page explains approvals, limits and staff roles.' },
   ],
@@ -28,7 +28,7 @@ export const pageFaq = {
   ],
   how: [
     { q: 'How does a digital loyalty programme work?', a: 'A digital loyalty programme records visits on a phone in place of a paper card. With Moz Rewards the customer taps a tag or scans a code, asks for points after paying, and your staff approve the request. Gold builds up with each approval until a reward is ready to claim.' },
-    { q: 'How long does a tap take?', a: 'A regular customer taps the tag and presses Request points, and your staff enter the amount and approve it on their own screen. The first visit has one more step, because the customer signs in with Google or with a link sent by email. After that they stay signed in.' },
+    { q: 'How long does a tap take?', a: 'A regular customer taps the tag and presses Request points, and your staff enter the amount and approve it on their own screen. The first visit takes a little longer, because the customer signs in with Google or a link sent by email, then adds a name and mobile number. After that they stay signed in.' },
     { q: 'What do my staff have to do?', a: 'Staff look at the request, enter what the customer spent and press Approve. If something is wrong they press Reject. They can do it from a phone or tablet at the counter. Owners set how much each person may give, so larger amounts wait for someone with permission to look at them.' },
     { q: 'What happens after a reward is claimed?', a: 'The customer shows a short code at the counter, a member of staff checks it, and the reward is marked as used. A new ingot then begins in the customer’s vault, so the next visit already counts towards the next reward. That is why we call it a loop.' },
   ],
@@ -40,7 +40,7 @@ export const pageFaq = {
   ],
   'qr-nfc': [
     { q: 'Do all phones work with the NFC tag?', a: 'Many phones made in the last few years can read an NFC tag. Some need NFC to be switched on in the settings first. For any phone that cannot, there is a QR code beside the tag that opens the same page through the camera, so nobody is left out.' },
-    { q: 'Does the customer need an app to scan?', a: 'No, the tag and the code both open a normal web page. The customer signs in with Google or with a link sent by email, and that is enough to join. Anyone who likes can add it to the home screen, but the vault works in the browser on any modern phone.' },
+    { q: 'Does the customer need an app to scan?', a: 'No, the tag and the code both open a normal web page. The customer signs in with Google or with a link sent by email, adds a name and mobile number, and has joined. Anyone who likes can add it to the home screen, but the vault works in the browser on any modern phone.' },
     { q: 'What if the tag is lost or damaged?', a: 'Use the QR code while you wait for another tag, because both open the same page. The gold is not stored on the tag, so nothing is lost with it. Tell us through the contact page and we will help you replace it and link the new one to your shop.' },
     { q: 'Can somebody tap from outside the shop?', a: 'A tap or a scan only opens your page. It does not add any gold by itself. Every request waits for a member of your staff, who can see the customer’s name and enter the amount themselves, so someone who has not bought anything can simply be rejected at the counter.' },
   ],
@@ -60,7 +60,7 @@ export const pageFaq = {
     { q: 'What do I need to run the dashboard?', a: 'You need a phone, tablet or computer with a modern browser and an internet connection. There is no till to replace and no extra machine to buy. Many shops keep it open on a tablet by the counter, while the owner looks at the same dashboard from a phone somewhere else.' },
     { q: 'Can I limit what my staff approve?', a: 'Yes, you can set how much each member of staff may give in one award. Staff see their requests as usual. Anything above a person’s limit waits for the owner, who approves or rejects it. You can change a limit whenever somebody’s role changes.' },
     { q: 'Can more than one person use it?', a: 'Yes, each person has their own sign-in. There are three roles: owner, manager and staff. Staff approve requests, managers can also run offers and read feedback, and owners control limits and people. When somebody leaves, you remove their access without having to change anything for the rest.' },
-    { q: 'What can I see about my customers?', a: 'You can see when they visit your shop, the gold they have collected with you and the rewards they have claimed. You see only your own shop’s side. What the same customer does in other shops stays between them and those shops, and does not appear in your dashboard.' },
+    { q: 'What can I see about my customers?', a: 'You can see when they visit your shop, the gold they have collected with you and the rewards they have claimed. Mobile numbers stay hidden until the owner, or someone the owner allows, chooses to reveal one. You see only your own shop’s side. What the same customer does in other shops stays between them and those shops, and does not appear in your dashboard.' },
   ],
   'stack-the-gold': [
     { q: 'What is Stack the Gold?', a: 'It is a short stacking game inside Moz Rewards. A gold bar slides across, you tap to drop it, and whatever hangs over the edge is cut off. The game ends when a bar misses, so the aim is the tallest tower you can build. You can try the same idea on this page, with no account.' },

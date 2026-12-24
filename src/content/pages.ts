@@ -92,6 +92,9 @@ export const pages = [
   { path: '/legal/cookies', name: 'Cookies', updated, noindex: true, title: 'Cookie Policy | Moz Rewards',
     description: 'The Moz Rewards cookie policy for this website. This page is a draft and is awaiting legal review before the site is launched to the public.',
     h1: 'Cookie policy', intro: 'Draft, awaiting legal review.' },
+  { path: '/legal/image-credits', name: 'Image credits', updated, noindex: true, title: 'Image Credits and Licences | Moz Rewards',
+    description: 'Who took the photos on the Moz Rewards website, where each one came from, the free licence it carries and the date on which we checked it.',
+    h1: 'Image credits', intro: 'Who took each photo, and the licence it carries.' },
 ] as const satisfies readonly Page[];
 
 export type PagePath = (typeof pages)[number]['path'];

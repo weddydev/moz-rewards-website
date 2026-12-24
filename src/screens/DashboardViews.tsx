@@ -11,7 +11,7 @@ const Offers = () => (
 );
 const Customers = () => (
   <DashboardFrame on="Customers">
-    <div className="scr-two"><div><span>Came back this month</span><b>148</b></div><div><span>New faces</span><b>37</b></div></div>
+    <div className="scr-two"><div><span>Came back, 30 days</span><b>148</b></div><div><span>New faces</span><b>37</b></div></div>
     <div className="scr-chart"><span>Visits this week</span><svg viewBox="0 0 400 150" fill="none"><path d="M4 128C50 120 66 74 118 82S180 136 226 82 320 40 396 18" stroke="var(--color-gold-deep)" strokeWidth="4" strokeLinecap="round" /><circle cx="226" cy="82" r="8" fill="#fff" stroke="var(--color-gold-deep)" strokeWidth="4" /></svg><div>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d}>{d}</span>)}</div></div>
   </DashboardFrame>
 );

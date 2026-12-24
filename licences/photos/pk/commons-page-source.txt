@@ -1,0 +1,17 @@
+{{Cultural Heritage Pakistan|SD-35}}
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Quaid e Azam House Museum Karachi}}
+{{en|1=قائد  اعظم ھاؤس میوزیم کراچی}}
+|date=2016-12-12 12:04:37
+|source={{own}}
+|author=[[User:Miansari66|Miansari66]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:Quaid-e-Azam House]]
+[[Category:Taken with Sony DSC-WX350]]

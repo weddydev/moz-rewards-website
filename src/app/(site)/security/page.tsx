@@ -29,7 +29,7 @@ export default function SecurityPage() {
           { title: 'Backups', text: 'A copy is made every day, so a bad afternoon does not become a lost year.', art: <Shape name="ingot-trio" sizes="260px" /> }]} />
         <Scramble />
         <Facts title={'Who controls\nwhich data'} text="In plain words. The privacy policy has the full version." head={['Data', 'Who decides how it is used', 'Who can see it']} rows={[
-          ['The customer’s email and mobile number', 'Moz Rewards, to run the account', 'The customer and Moz Rewards'], ['Purchases and gold at a shop', 'The shop', 'The customer and that shop'],
+          ['The customer’s email address', 'Moz Rewards, to run the account', 'The customer and Moz Rewards'], ['The customer’s mobile number', 'Moz Rewards, to run the account', 'The customer, Moz Rewards, and those the shop’s owner allows'], ['Purchases and gold at a shop', 'The shop', 'The customer and that shop'],
           ['Private feedback', 'The shop that received it', 'The shop’s owner and managers'], ['Agreement to receive offers', 'The customer, who can change it at any time', 'The customer and that shop']]} />
         <PageEnd title={'Asked by\ncareful people'} faq={pageFaq.security} />
       </main>

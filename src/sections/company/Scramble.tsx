@@ -27,7 +27,7 @@ export function Scramble() {
     <section className="scramble">
       <h2 data-reveal="words"><Lines text={'A number we keep\nto ourselves'} /></h2>
       <div className="scramble__box" role="img" aria-label="A phone number with most of its figures hidden"><Bracket /><span ref={row} aria-hidden>{[...hidden].map((c, i) => <i key={i}>{c === ' ' ? '\u00a0' : c}</i>)}</span><Bracket turn={180} /></div>
-      <p className="soft" data-reveal="lines">Customers can add a mobile number to their profile. Staff at the counter see a name and a request, because that is all they need to approve one.</p>
+      <p className="soft" data-reveal="lines">Staff at the counter see a name and a member code. A mobile number stays hidden until the owner, or someone the owner allows, reveals it, and every reveal is recorded.</p>
     </section>
   );
 }

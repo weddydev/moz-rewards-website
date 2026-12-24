@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ja|1=Naseef House_2025}}
+|date=2025-08-10 10:42:46
+|source={{own}}
+|author=[[User:ほっきー|ほっきー]]
+|permission=
+|other versions=
+}}
+{{Location|21.484267|39.187436|heading:142.37348563516787}}
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:Naseef House]]

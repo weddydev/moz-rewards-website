@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Jal Mahal, Jaipur, India}}
+|date=2017-03-28
+|source=https://unsplash.com/photos/sHlYyhfD5Hc
+{{Wayback|title=Image|url=https%3A//images.unsplash.com/photo-1490707843862-104c1ead1918|date=20170509050735}}
+{{Wayback|title=Gallery|url=https%3A//unsplash.com/photos/sHlYyhfD5Hc|date=20170509050551}}
+|author=Bhushan Sadani [https://unsplash.com/@bhushan07 bhushan07]
+|permission=
+|other versions=
+|other_fields=
+  {{information field|name=<abbr title='Tags in Unsplash'>Categories</abbr>|value=lake}}
+  {{information field|name=EXIF|value=exposure_time: 1/15 · make: Nikon · iso: 100 · focal_length: 48 · aperture: 5.0 · model: NIKON D3300}}
+  {{information field|name=Place|value=Jaipur, India}}
+}}
+{{camera location|26.9124336|75.7872709}}
+
+=={{int:license-header}}==
+{{Unsplash}}
+
+[[Category:Images from Unsplash (review needed)]]
+[[Category:Images uploaded by Fæ]]
+[[Category:Jal Mahal]]

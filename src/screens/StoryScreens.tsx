@@ -14,7 +14,7 @@ export function StoryScreens() {
       </div>
       <div className="story__layer story__ask" data-story="ask">
         <div className="scr-vault__head"><div className="scr-vault__kicker">Brew &amp; Bloom Café</div><div className="scr-vault__title">Request points</div></div>
-        <div className="story__amount">£8.40<span>Your purchase today</span></div>
+        <div className="story__amount">Just paid?<span>Ask for your gold</span></div>
         <span className="btn btn-gold" data-ask><span data-ask-label>Request points</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path data-spin d="M12 4a8 8 0 1 1-8 8" /><path data-tick d="m5 12.5 4.5 4.5L19 7.500" /></svg></span>
       </div>
       <div className="story__layer" data-story="gold"><VaultScreen title="+80 gold" levels={[50, 75]} line="720 of 1,000 gold" sub="1 more visit to your reward" action="Request points" /><i className="story__level" data-level /></div>

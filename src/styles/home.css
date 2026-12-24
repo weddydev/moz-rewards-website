@@ -72,7 +72,7 @@ i.tap__ring + i.tap__ring + i.tap__ring { top: calc(713 * var(--u)); width: calc
 .story__photo.is-b img { width: 66%; left: 17%; }
 .story__say { position: absolute; inset: calc(236 * var(--p)) 0 auto; text-align: center; font-size: calc(23 * var(--p)); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
 .story__say span { display: inline-block; }
-.story__amount { position: absolute; inset: calc(196 * var(--p)) 0 auto; text-align: center; font-size: calc(58 * var(--p)); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.story__amount { position: absolute; inset: calc(196 * var(--p)) 0 auto; text-align: center; font-size: calc(42 * var(--p)); font-weight: 600; letter-spacing: -.035em; line-height: 1; }
 .story__amount span { display: block; margin-top: calc(12 * var(--p)); color: var(--color-ink-2); font-size: calc(13 * var(--p)); font-weight: 500; letter-spacing: 0; }
 .story__ask > .btn, .story__reward > .btn { position: absolute; left: calc(18 * var(--p)); right: calc(18 * var(--p)); bottom: calc(26 * var(--p)); height: calc(46 * var(--p)); font-size: calc(14.5 * var(--p)); }
 .story__ask svg { position: absolute; width: calc(22 * var(--p)); }

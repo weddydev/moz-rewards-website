@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Old Houses in Kuzguncuk}}
+|date=2013-01-05 12:12:14
+|source={{own}}
+|author=[[User:Hamdigumus|Hamdigumus]]
+|permission=
+|other versions=
+}}
+
+Kuzguncukta eski aşhağ evler
+
+=={{int:license-header}}==
+{{self|cc-zero}}
+
+[[Category:Wooden houses]]
+[[Category:Kuzguncuk]]
